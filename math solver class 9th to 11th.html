@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Academy — Class 9 · 10 · 11</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
+:root {
+  --bg:       #F6F8FF;
+  --surface:  #FFFFFF;
+  --surface2: #F0F4FF;
+  --border:   #E2E8F8;
+  --border2:  #C7D2F0;
+
+  --blue:     #4361EE;
+  --violet:   #7209B7;
+  --pink:     #F72585;
+  --sky:      #4CC9F0;
+  --green:    #06D6A0;
+  --amber:    #FFB703;
+  --red:      #EF233C;
+  --orange:   #FB5607;
+
+  --text:     #0D1B2A;
+  --text2:    #4A5568;
+  --text3:    #94A3B8;
+
+  --display:  'Outfit', sans-serif;
+  --body:     'DM Sans', sans-serif;
+  --mono:     'JetBrains Mono', monospace;
+
+  --radius:   14px;
+  --radius-sm: 8px;
+  --shadow:   0 1px 3px rgba(67,97,238,0.06), 0 8px 24px rgba(67,97,238,0.06);
+  --shadow-lg:0 4px 6px rgba(67,97,238,0.06), 0 16px 48px rgba(67,97,238,0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ═══════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════ */
+.app { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 280px;
+  height: 100vh;
+  background: var(--surface);
+  border-right: 1.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0;
+  overflow-y: auto;
+  z-index: 100;
+  box-shadow: 2px 0 20px rgba(67,97,238,0.06);
+}
+
+.sidebar-logo {
+  padding: 24px 20px 16px;
+  border-bottom: 1.5px solid var(--border);
+}
+
+.logo-mark {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, var(--blue) 0%, var(--violet) 100%);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.logo-name {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.logo-sub {
+  font-size: 11px;
+  color: var(--text3);
+  font-family: var(--mono);
+  margin-top: 3px;
+  letter-spacing: 0.05em;
+}
+
+.sidebar-section { padding: 6px 12px; }
+
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 12px 8px 6px;
+  font-family: var(--display);
+}
+
+.class-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 20px;
+  margin: 2px 0 4px;
+  letter-spacing: 0.02em;
+  font-family: var(--display);
+  cursor: default;
+}
+
+.cb-9  { background: #EEF2FF; color: var(--blue); }
+.cb-10 { background: #F3E8FF; color: var(--violet); }
+.cb-11 { background: #FDF2F8; color: var(--pink); }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text2);
+  margin: 1px 0;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-family: var(--body);
+}
+
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active { background: #EEF2FF; color: var(--blue); font-weight: 600; }
+
+.nav-item .nav-icon {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════
+   MAIN CONTENT
+═══════════════════════════════════════════ */
+.main {
+  margin-left: 280px;
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* ═══════════════════════════════════════════
+   HOME / DASHBOARD
+═══════════════════════════════════════════ */
+.home-hero {
+  background: linear-gradient(135deg, #EEF2FF 0%, #F3E8FF 50%, #FDF2F8 100%);
+  padding: 56px 48px 40px;
+  border-bottom: 1.5px solid var(--border);
+}
+
+.home-hero h1 {
+  font-family: var(--display);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1.0;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.home-hero h1 .grad {
+  background: linear-gradient(90deg, var(--blue) 0%, var(--violet) 50%, var(--pink) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.home-hero p {
+  font-size: 16px;
+  color: var(--text2);
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+.stat-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.stat-pill .num {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.home-grid {
+  padding: 36px 48px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.class-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: var(--shadow);
+}
+
+.class-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--border2); }
+
+.cc-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.cc-title {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.cc-sub { font-size: 13px; color: var(--text2); margin-bottom: 14px; line-height: 1.5; }
+
+.cc-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.mini-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-family: var(--display);
+}
+
+/* ═══════════════════════════════════════════
+   TOPIC PAGE
+═══════════════════════════════════════════ */
+.topic-page { display: none; }
+.topic-page.active { display: block; }
+
+.topic-header {
+  padding: 40px 48px 28px;
+  border-bottom: 1.5px solid var(--border);
+  background: var(--surface);
+}
+
+.breadcrumb {
+  font-size: 12px;
+  font-family: var(--mono);
+  color: var(--text3);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.breadcrumb span { cursor: pointer; }
+.breadcrumb span:hover { color: var(--blue); }
+
+.topic-title {
+  font-family: var(--display);
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.topic-desc {
+  font-size: 15px;
+  color: var(--text2);
+  max-width: 680px;
+  line-height: 1.7;
+}
+
+.topic-body { padding: 32px 48px; }
+
+/* ═══════════════════════════════════════════
+   CARDS
+═══════════════════════════════════════════ */
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.card-title {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.card-sub {
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--mono);
+  margin-bottom: 16px;
+  letter-spacing: 0.03em;
+}
+
+/* ═══════════════════════════════════════════
+   DEFINITION BLOCKS
+═══════════════════════════════════════════ */
+.def-block {
+  background: #F0F4FF;
+  border-left: 4px solid var(--blue);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 14px 16px;
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.def-block .def-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  font-family: var(--display);
+  margin-bottom: 5px;
+}
+
+.def-block.violet { background: #F5F0FF; border-color: var(--violet); }
+.def-block.violet .def-label { color: var(--violet); }
+.def-block.pink   { background: #FFF0F7; border-color: var(--pink); }
+.def-block.pink   .def-label { color: var(--pink); }
+.def-block.green  { background: #F0FDF9; border-color: var(--green); }
+.def-block.green  .def-label { color: var(--green); }
+.def-block.amber  { background: #FFFBEB; border-color: var(--amber); }
+.def-block.amber  .def-label { color: #B45309; }
+
+/* ═══════════════════════════════════════════
+   FORMULA CARDS
+═══════════════════════════════════════════ */
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.formula-card {
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  cursor: default;
+  transition: all 0.2s;
+}
+
+.formula-card:hover { background: #EEF2FF; border-color: var(--blue); }
+
+.formula-card .fc-name {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 8px;
+  font-family: var(--display);
+}
+
+.formula-card .fc-formula {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--blue);
+  letter-spacing: -0.3px;
+  margin-bottom: 6px;
+}
+
+.formula-card .fc-desc {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════
+   INTERACTIVE TOOLS
+═══════════════════════════════════════════ */
+.tool-section {
+  background: linear-gradient(135deg, #EEF2FF 0%, #F5F0FF 100%);
+  border: 1.5px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.tool-title {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool-hint { font-size: 12px; color: var(--text2); margin-bottom: 16px; }
+
+.field { margin-bottom: 12px; }
+
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 5px;
+  font-family: var(--display);
+}
+
+.field input, .field select {
+  width: 100%;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+  appearance: none;
+}
+
+.field input:focus, .field select:focus { border-color: var(--blue); }
+
+.fields-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fields-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 22px; border-radius: var(--radius-sm);
+  font-family: var(--display); font-size: 14px; font-weight: 700;
+  cursor: pointer; border: none; transition: all 0.15s;
+  letter-spacing: -0.2px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--violet) 100%);
+  color: #fff;
+}
+
+.btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+.btn-secondary {
+  background: var(--surface);
+  border: 1.5px solid var(--border2);
+  color: var(--text2);
+}
+
+.btn-secondary:hover { background: var(--surface2); color: var(--text); }
+
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+
+.result-box {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--text2);
+  white-space: pre-wrap;
+  margin-top: 14px;
+  min-height: 60px;
+}
+
+.result-box .ok  { color: #059669; font-weight: 600; }
+.result-box .err { color: var(--red); font-weight: 600; }
+.result-box .hi  { color: var(--blue); font-weight: 600; }
+.result-box .gold{ color: #B45309; font-weight: 600; }
+
+/* ═══════════════════════════════════════════
+   CANVAS
+═══════════════════════════════════════════ */
+.canvas-wrap {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+canvas { display: block; width: 100% !important; }
+
+/* ═══════════════════════════════════════════
+   TWO-COLUMN LAYOUT
+═══════════════════════════════════════════ */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+@media (max-width: 1100px) { .two-col { grid-template-columns: 1fr; } .three-col { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .main { margin-left: 0; } .sidebar { display: none; } .topic-header, .topic-body, .home-hero, .home-grid { padding-left: 20px; padding-right: 20px; } }
+
+/* ═══════════════════════════════════════════
+   SECTION HEADING
+═══════════════════════════════════════════ */
+.section-h {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin: 28px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-h::after { content: ''; flex: 1; height: 1.5px; background: var(--border); }
+
+/* ═══════════════════════════════════════════
+   EXAMPLE CHIPS
+═══════════════════════════════════════════ */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }
+
+.chip {
+  font-size: 12px;
+  font-family: var(--mono);
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.chip:hover { background: #EEF2FF; border-color: var(--blue); color: var(--blue); }
+
+/* ═══════════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+/* ═══════════════════════════════════════════
+   THEOREM / PROOF BLOCK
+═══════════════════════════════════════════ */
+.theorem {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-top: 4px solid var(--amber);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  margin: 12px 0;
+}
+
+.theorem .th-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #B45309;
+  margin-bottom: 6px;
+  font-family: var(--display);
+}
+
+.theorem p { font-size: 14px; color: var(--text); line-height: 1.7; }
+
+/* ═══════════════════════════════════════════
+   STEP LIST
+═══════════════════════════════════════════ */
+.steps { list-style: none; counter-reset: step; }
+.steps li {
+  counter-increment: step;
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.6;
+}
+.steps li::before {
+  content: counter(step);
+  min-width: 24px; height: 24px;
+  background: linear-gradient(135deg, var(--blue), var(--violet));
+  color: #fff;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-family: var(--display);
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ═══════════════════════════════════════════
+     SIDEBAR
+═══════════════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">∑</div>
+    <div class="logo-name">Math Academy</div>
+    <div class="logo-sub">Class 9 · 10 · 11</div>
+  </div>
+
+  <div class="sidebar-section">
+    <button class="nav-item active" onclick="showHome()">
+      <span class="nav-icon" style="background:#EEF2FF;color:var(--blue)">⌂</span> Home
+    </button>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="section-label">Class 9</div>
+    <span class="class-badge cb-9">Standard 9</span>
+    <button class="nav-item" onclick="showTopic('num-sys')"><span class="nav-icon" style="background:#EEF2FF;color:var(--blue)">ℝ</span> Number Systems</button>
+    <button class="nav-item" onclick="showTopic('poly9')"><span class="nav-icon" style="background:#EEF2FF;color:var(--blue)">p</span> Polynomials</button>
+    <button class="nav-item" onclick="showTopic('coord9')"><span class="nav-icon" style="background:#EEF2FF;color:var(--blue)">✕</span> Coordinate Geometry</button>
+    <button class="nav-item" onclick="showTopic('linear9')"><span class="nav-icon" style="background:#EEF2FF;color:var(--blue)">=</span> Linear Equations</button>
+    <button class="nav-item" onclick="showTopic('triangles9')"><span class="nav-icon" style="background:#EEF2FF;color:var(--blue)">△</span> Triangles</button>
+    <button class="nav-item" onclick="showTopic('circles9')"><span class="nav-icon" style="background:#EEF2FF;color:var(--blue)">○</span> Circles</button>
+    <button class="nav-item" onclick="showTopic('stats9')"><span class="nav-icon" style="background:#EEF2FF;color:var(--blue)">▦</span> Statistics</button>
+    <button class="nav-item" onclick="showTopic('prob9')"><span class="nav-icon" style="background:#EEF2FF;color:var(--blue)">🎲</span> Probability</button>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="section-label">Class 10</div>
+    <span class="class-badge cb-10">Standard 10</span>
+    <button class="nav-item" onclick="showTopic('real10')"><span class="nav-icon" style="background:#F5F0FF;color:var(--violet)">ℤ</span> Real Numbers</button>
+    <button class="nav-item" onclick="showTopic('quad10')"><span class="nav-icon" style="background:#F5F0FF;color:var(--violet)">x²</span> Quadratic Equations</button>
+    <button class="nav-item" onclick="showTopic('ap10')"><span class="nav-icon" style="background:#F5F0FF;color:var(--violet)">…</span> Arithmetic Progressions</button>
+    <button class="nav-item" onclick="showTopic('trig10')"><span class="nav-icon" style="background:#F5F0FF;color:var(--violet)">θ</span> Trigonometry</button>
+    <button class="nav-item" onclick="showTopic('coord10')"><span class="nav-icon" style="background:#F5F0FF;color:var(--violet)">↗</span> Coordinate Geometry</button>
+    <button class="nav-item" onclick="showTopic('circles10')"><span class="nav-icon" style="background:#F5F0FF;color:var(--violet)">⊙</span> Circles & Tangents</button>
+    <button class="nav-item" onclick="showTopic('vol10')"><span class="nav-icon" style="background:#F5F0FF;color:var(--violet)">◉</span> Surface Areas & Volumes</button>
+    <button class="nav-item" onclick="showTopic('stats10')"><span class="nav-icon" style="background:#F5F0FF;color:var(--violet)">~</span> Statistics</button>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="section-label">Class 11</div>
+    <span class="class-badge cb-11">Standard 11</span>
+    <button class="nav-item" onclick="showTopic('sets11')"><span class="nav-icon" style="background:#FFF0F7;color:var(--pink)">{}</span> Sets</button>
+    <button class="nav-item" onclick="showTopic('func11')"><span class="nav-icon" style="background:#FFF0F7;color:var(--pink)">f</span> Functions</button>
+    <button class="nav-item" onclick="showTopic('trig11')"><span class="nav-icon" style="background:#FFF0F7;color:var(--pink)">sin</span> Trigonometric Functions</button>
+    <button class="nav-item" onclick="showTopic('complex11')"><span class="nav-icon" style="background:#FFF0F7;color:var(--pink)">i</span> Complex Numbers</button>
+    <button class="nav-item" onclick="showTopic('perm11')"><span class="nav-icon" style="background:#FFF0F7;color:var(--pink)">n!</span> Permutations & Combinations</button>
+    <button class="nav-item" onclick="showTopic('binom11')"><span class="nav-icon" style="background:#FFF0F7;color:var(--pink)">(n)</span> Binomial Theorem</button>
+    <button class="nav-item" onclick="showTopic('seq11')"><span class="nav-icon" style="background:#FFF0F7;color:var(--pink)">∑</span> Sequences & Series</button>
+    <button class="nav-item" onclick="showTopic('conics11')"><span class="nav-icon" style="background:#FFF0F7;color:var(--pink)">∪</span> Conic Sections</button>
+    <button class="nav-item" onclick="showTopic('calculus11')"><span class="nav-icon" style="background:#FFF0F7;color:var(--pink)">∂</span> Limits & Derivatives</button>
+    <button class="nav-item" onclick="showTopic('prob11')"><span class="nav-icon" style="background:#FFF0F7;color:var(--pink)">P</span> Probability</button>
+  </div>
+  <div style="height:24px"></div>
+</aside>
+
+<!-- ═══════════════════════════════════════════
+     MAIN AREA
+═══════════════════════════════════════════ -->
+<main class="main">
+
+<!-- ─── HOME ─── -->
+<div id="page-home" class="topic-page active">
+  <div class="home-hero">
+    <h1>Master Math.<br><span class="grad">Class 9 to 11.</span></h1>
+    <p>Every topic from your school syllabus — with clear definitions, all key formulas, step-by-step tools, and live interactive calculators. Built for students who want to actually understand, not just memorise.</p>
+    <div class="stat-row">
+      <div class="stat-pill"><span class="num" style="color:var(--blue)">26</span> Topics</div>
+      <div class="stat-pill"><span class="num" style="color:var(--violet)">3</span> Classes</div>
+      <div class="stat-pill"><span class="num" style="color:var(--pink)">100+</span> Formulas</div>
+      <div class="stat-pill"><span class="num" style="color:var(--green)">∞</span> Practice</div>
+    </div>
+  </div>
+  <div class="home-grid">
+    <div class="class-card" onclick="showTopic('num-sys')">
+      <div class="cc-icon" style="background:#EEF2FF;font-size:26px">🔢</div>
+      <div class="cc-title" style="color:var(--blue)">Class 9 Mathematics</div>
+      <div class="cc-sub">Foundations of algebra, geometry, and statistics to build your mathematical thinking.</div>
+      <div class="cc-topics">
+        <span class="mini-tag" style="background:#EEF2FF;color:var(--blue)">Number Systems</span>
+        <span class="mini-tag" style="background:#EEF2FF;color:var(--blue)">Polynomials</span>
+        <span class="mini-tag" style="background:#EEF2FF;color:var(--blue)">Triangles</span>
+        <span class="mini-tag" style="background:#EEF2FF;color:var(--blue)">Circles</span>
+        <span class="mini-tag" style="background:#EEF2FF;color:var(--blue)">Statistics</span>
+      </div>
+    </div>
+    <div class="class-card" onclick="showTopic('quad10')">
+      <div class="cc-icon" style="background:#F5F0FF;font-size:26px">📐</div>
+      <div class="cc-title" style="color:var(--violet)">Class 10 Mathematics</div>
+      <div class="cc-sub">Quadratics, trigonometry, coordinate geometry, and probability for board exams.</div>
+      <div class="cc-topics">
+        <span class="mini-tag" style="background:#F5F0FF;color:var(--violet)">Quadratics</span>
+        <span class="mini-tag" style="background:#F5F0FF;color:var(--violet)">Trigonometry</span>
+        <span class="mini-tag" style="background:#F5F0FF;color:var(--violet)">AP</span>
+        <span class="mini-tag" style="background:#F5F0FF;color:var(--violet)">Volumes</span>
+        <span class="mini-tag" style="background:#F5F0FF;color:var(--violet)">Statistics</span>
+      </div>
+    </div>
+    <div class="class-card" onclick="showTopic('calculus11')">
+      <div class="cc-icon" style="background:#FFF0F7;font-size:26px">🧮</div>
+      <div class="cc-title" style="color:var(--pink)">Class 11 Mathematics</div>
+      <div class="cc-sub">Sets, functions, complex numbers, calculus, conics, and combinatorics.</div>
+      <div class="cc-topics">
+        <span class="mini-tag" style="background:#FFF0F7;color:var(--pink)">Calculus</span>
+        <span class="mini-tag" style="background:#FFF0F7;color:var(--pink)">Complex Nos.</span>
+        <span class="mini-tag" style="background:#FFF0F7;color:var(--pink)">Conics</span>
+        <span class="mini-tag" style="background:#FFF0F7;color:var(--pink)">Combinatorics</span>
+        <span class="mini-tag" style="background:#FFF0F7;color:var(--pink)">Binomial</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     CLASS 9 TOPICS
+═══════════════════════════════════════════ -->
+
+<!-- ─── NUMBER SYSTEMS ─── -->
+<div id="page-num-sys" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 9</span> › Number Systems</div>
+    <div class="topic-title">Number Systems</div>
+    <div class="topic-desc">The number system is the foundation of all mathematics. It classifies numbers into types — natural, whole, integers, rational, irrational, and real — each with distinct properties and rules.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Definitions</div>
+          <div class="def-block"><div class="def-label">Natural Numbers (ℕ)</div>Counting numbers starting from 1: {1, 2, 3, 4, …}. Used for counting objects. Does NOT include 0.</div>
+          <div class="def-block violet"><div class="def-label">Whole Numbers (W)</div>Natural numbers including 0: {0, 1, 2, 3, …}. Every natural number is a whole number but not vice versa.</div>
+          <div class="def-block pink"><div class="def-label">Integers (ℤ)</div>All positive and negative whole numbers including 0: {…, −2, −1, 0, 1, 2, …}. No fractions or decimals.</div>
+          <div class="def-block green"><div class="def-label">Rational Numbers (ℚ)</div>Numbers expressible as p/q where p, q are integers and q ≠ 0. Their decimal expansion either terminates (1/4 = 0.25) or repeats (1/3 = 0.333…).</div>
+          <div class="def-block amber"><div class="def-label">Irrational Numbers</div>Numbers that CANNOT be expressed as p/q. Their decimal expansion is non-terminating and non-repeating. Examples: √2, √3, π, e.</div>
+          <div class="def-block"><div class="def-label">Real Numbers (ℝ)</div>The union of all rational and irrational numbers. Every point on the number line represents a real number. ℝ = ℚ ∪ Irrationals.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📏 Key Laws of Surds</div>
+          <div class="formula-grid">
+            <div class="formula-card"><div class="fc-name">Product Rule</div><div class="fc-formula">√a · √b = √(ab)</div><div class="fc-desc">Multiply surds by multiplying under the root</div></div>
+            <div class="formula-card"><div class="fc-name">Quotient Rule</div><div class="fc-formula">√a / √b = √(a/b)</div><div class="fc-desc">Divide surds by dividing under the root</div></div>
+            <div class="formula-card"><div class="fc-name">Power Rule</div><div class="fc-formula">(√a)² = a</div><div class="fc-desc">Squaring a square root returns the original number</div></div>
+            <div class="formula-card"><div class="fc-name">Rationalise</div><div class="fc-formula">1/√a = √a/a</div><div class="fc-desc">Multiply top & bottom by the surd to clear denominator</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 Surd Simplifier</div>
+          <div class="tool-hint">Enter a number under the square root — simplifies √n and checks rationality.</div>
+          <div class="field"><label>Number (n) to simplify √n</label><input type="number" id="ns-n" value="72" min="1"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="simpleSurd()">Simplify</button>
+          </div>
+          <div class="chips">
+            <span class="chip" onclick="setNS(72)">√72</span>
+            <span class="chip" onclick="setNS(50)">√50</span>
+            <span class="chip" onclick="setNS(200)">√200</span>
+            <span class="chip" onclick="setNS(7)">√7</span>
+          </div>
+          <div class="result-box" id="ns-result">Enter a number above and click Simplify...</div>
+        </div>
+        <div class="card">
+          <div class="card-title">🌳 Number Hierarchy</div>
+          <div style="font-family:var(--mono);font-size:12px;color:var(--text2);line-height:2;padding:8px;background:var(--surface2);border-radius:8px">
+            ℝ Real Numbers<br>
+            ├── ℚ Rational Numbers<br>
+            │   ├── ℤ Integers<br>
+            │   │   ├── ℕ Natural Numbers {1,2,3…}<br>
+            │   │   └── W Whole Numbers {0,1,2…}<br>
+            │   └── Fractions p/q (q≠0)<br>
+            └── Irrational Numbers<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;e.g. √2, π, e, √3
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── POLYNOMIALS (9) ─── -->
+<div id="page-poly9" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 9</span> › Polynomials</div>
+    <div class="topic-title">Polynomials</div>
+    <div class="topic-desc">A polynomial is an algebraic expression with one or more terms, each being a product of a constant and a non-negative integer power of a variable. Learn types, operations, and the Factor Theorem.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Definitions</div>
+          <div class="def-block"><div class="def-label">Polynomial</div>An expression of the form aₙxⁿ + aₙ₋₁xⁿ⁻¹ + … + a₁x + a₀ where coefficients are real and the exponents are non-negative integers.</div>
+          <div class="def-block violet"><div class="def-label">Degree</div>The highest power of the variable in the polynomial. Example: 3x⁴ + 2x − 7 has degree 4.</div>
+          <div class="def-block pink"><div class="def-label">Zero of a Polynomial</div>A value 'a' is a zero if p(a) = 0. Geometrically, it's where the graph cuts the x-axis.</div>
+          <div class="def-block green"><div class="def-label">Remainder Theorem</div>When a polynomial p(x) is divided by (x − a), the remainder equals p(a). No actual long division needed!</div>
+          <div class="def-block amber"><div class="def-label">Factor Theorem</div>(x − a) is a factor of p(x) if and only if p(a) = 0. This is a special case of the Remainder Theorem.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📐 Algebraic Identities</div>
+          <div class="formula-grid">
+            <div class="formula-card"><div class="fc-name">(a+b)²</div><div class="fc-formula">a² + 2ab + b²</div><div class="fc-desc">Square of a sum</div></div>
+            <div class="formula-card"><div class="fc-name">(a−b)²</div><div class="fc-formula">a² − 2ab + b²</div><div class="fc-desc">Square of a difference</div></div>
+            <div class="formula-card"><div class="fc-name">(a+b)(a−b)</div><div class="fc-formula">a² − b²</div><div class="fc-desc">Difference of squares</div></div>
+            <div class="formula-card"><div class="fc-name">(a+b)³</div><div class="fc-formula">a³+3a²b+3ab²+b³</div><div class="fc-desc">Cube of a sum</div></div>
+            <div class="formula-card"><div class="fc-name">(a−b)³</div><div class="fc-formula">a³−3a²b+3ab²−b³</div><div class="fc-desc">Cube of a difference</div></div>
+            <div class="formula-card"><div class="fc-name">a³+b³</div><div class="fc-formula">(a+b)(a²−ab+b²)</div><div class="fc-desc">Sum of cubes factorisation</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 Polynomial Evaluator — Remainder Theorem</div>
+          <div class="tool-hint">Enter coefficients of p(x) = ax³ + bx² + cx + d and a value to find p(a) and check if it's a factor.</div>
+          <div class="fields-row"><div class="field"><label>a (x³ coeff)</label><input type="number" id="poly-a" value="1"></div><div class="field"><label>b (x² coeff)</label><input type="number" id="poly-b" value="-6"></div></div>
+          <div class="fields-row"><div class="field"><label>c (x coeff)</label><input type="number" id="poly-c" value="11"></div><div class="field"><label>d (constant)</label><input type="number" id="poly-d" value="-6"></div></div>
+          <div class="field"><label>Evaluate at x =</label><input type="number" id="poly-x" value="1"></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="evalPoly()">Evaluate p(x)</button></div>
+          <div class="result-box" id="poly-result">Enter polynomial and value, then click Evaluate...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── COORD GEOMETRY (9) ─── -->
+<div id="page-coord9" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 9</span> › Coordinate Geometry</div>
+    <div class="topic-title">Coordinate Geometry</div>
+    <div class="topic-desc">Coordinate geometry connects algebra and geometry using the Cartesian plane. Every point in the plane is uniquely identified by an ordered pair (x, y) — its coordinates.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Definitions & Formulas</div>
+          <div class="def-block"><div class="def-label">Cartesian Plane</div>A 2D plane formed by two perpendicular number lines — the horizontal x-axis and vertical y-axis — intersecting at the origin (0, 0). Divided into 4 quadrants.</div>
+          <div class="def-block violet"><div class="def-label">Quadrants</div>Q1: (+,+) · Q2: (−,+) · Q3: (−,−) · Q4: (+,−). The sign of coordinates tells you which quadrant a point is in.</div>
+          <div class="formula-grid">
+            <div class="formula-card"><div class="fc-name">Distance Formula</div><div class="fc-formula">d = √[(x₂−x₁)²+(y₂−y₁)²]</div><div class="fc-desc">Distance between two points</div></div>
+            <div class="formula-card"><div class="fc-name">Midpoint Formula</div><div class="fc-formula">M = ((x₁+x₂)/2, (y₁+y₂)/2)</div><div class="fc-desc">Midpoint of a line segment</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 Distance & Midpoint Calculator</div>
+          <div class="fields-row"><div class="field"><label>x₁</label><input type="number" id="cg-x1" value="2"></div><div class="field"><label>y₁</label><input type="number" id="cg-y1" value="3"></div></div>
+          <div class="fields-row"><div class="field"><label>x₂</label><input type="number" id="cg-x2" value="8"></div><div class="field"><label>y₂</label><input type="number" id="cg-y2" value="7"></div></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="calcDistMid()">Calculate</button></div>
+          <div class="result-box" id="cg-result">Enter two points and click Calculate...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── LINEAR EQUATIONS (9) ─── -->
+<div id="page-linear9" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 9</span> › Linear Equations</div>
+    <div class="topic-title">Linear Equations in Two Variables</div>
+    <div class="topic-desc">An equation of the form ax + by + c = 0 where a, b, c are real numbers and a, b are not both zero. Its graph is always a straight line, and it has infinitely many solutions.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Definitions</div>
+          <div class="def-block"><div class="def-label">Standard Form</div>ax + by + c = 0, where a and b are not both zero. Example: 2x + 3y − 6 = 0.</div>
+          <div class="def-block violet"><div class="def-label">Solution</div>An ordered pair (x₀, y₀) that satisfies the equation, i.e., ax₀ + by₀ + c = 0. Every point on the line is a solution.</div>
+          <div class="def-block pink"><div class="def-label">Graph</div>The graph of every linear equation in two variables is a straight line. Two points uniquely determine a line.</div>
+          <div class="formula-grid">
+            <div class="formula-card"><div class="fc-name">Slope-intercept</div><div class="fc-formula">y = mx + c</div><div class="fc-desc">m = slope, c = y-intercept</div></div>
+            <div class="formula-card"><div class="fc-name">x-intercept</div><div class="fc-formula">Set y = 0, solve for x</div><div class="fc-desc">Point where line crosses x-axis</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">📈 Line Plotter — ax + by + c = 0</div>
+          <div class="fields-row3"><div class="field"><label>a</label><input type="number" id="le-a" value="2"></div><div class="field"><label>b</label><input type="number" id="le-b" value="3"></div><div class="field"><label>c</label><input type="number" id="le-c" value="-6"></div></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="plotLine()">Plot Line</button></div>
+          <div class="result-box" id="le-result" style="margin-bottom:10px"></div>
+          <div class="canvas-wrap"><canvas id="le-chart" height="200"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TRIANGLES (9) ─── -->
+<div id="page-triangles9" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 9</span> › Triangles</div>
+    <div class="topic-title">Triangles</div>
+    <div class="topic-desc">A triangle is a closed polygon with three sides, three angles, and three vertices. The study of triangles includes congruence, similarity, area formulas, and Pythagoras' theorem.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Congruence Criteria</div>
+          <div class="def-block"><div class="def-label">SSS (Side-Side-Side)</div>If all three sides of one triangle are equal to the corresponding three sides of another triangle, the triangles are congruent.</div>
+          <div class="def-block violet"><div class="def-label">SAS (Side-Angle-Side)</div>If two sides and the included angle of one triangle equal two sides and the included angle of another, the triangles are congruent.</div>
+          <div class="def-block pink"><div class="def-label">ASA (Angle-Side-Angle)</div>If two angles and the included side of one triangle equal two angles and the included side of another.</div>
+          <div class="def-block green"><div class="def-label">RHS</div>For right triangles: if the hypotenuse and one side are equal, the triangles are congruent.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📐 Area & Pythagoras</div>
+          <div class="formula-grid">
+            <div class="formula-card"><div class="fc-name">Area (base-height)</div><div class="fc-formula">A = ½ × base × height</div><div class="fc-desc">General triangle area</div></div>
+            <div class="formula-card"><div class="fc-name">Heron's Formula</div><div class="fc-formula">A = √[s(s−a)(s−b)(s−c)]</div><div class="fc-desc">s = (a+b+c)/2 is semi-perimeter</div></div>
+            <div class="formula-card"><div class="fc-name">Pythagoras</div><div class="fc-formula">a² + b² = c²</div><div class="fc-desc">Right triangle: c is hypotenuse</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 Triangle Solver — Heron's Formula</div>
+          <div class="tool-hint">Enter three sides to compute area, perimeter, and check triangle type.</div>
+          <div class="fields-row3"><div class="field"><label>Side a</label><input type="number" id="tri-a" value="5"></div><div class="field"><label>Side b</label><input type="number" id="tri-b" value="6"></div><div class="field"><label>Side c</label><input type="number" id="tri-c" value="7"></div></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="solveTri()">Solve Triangle</button></div>
+          <div class="result-box" id="tri-result">Enter three sides and click Solve...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CIRCLES (9) ─── -->
+<div id="page-circles9" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 9</span> › Circles</div>
+    <div class="topic-title">Circles</div>
+    <div class="topic-desc">A circle is the locus of all points equidistant from a fixed point (centre). The constant distance is the radius. Key theorems connect chords, arcs, and angles.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Key Terms & Theorems</div>
+          <div class="def-block"><div class="def-label">Chord</div>A line segment with both endpoints on the circle. The diameter is the longest chord passing through the centre.</div>
+          <div class="def-block violet"><div class="def-label">Arc</div>A portion of the circle's circumference. A minor arc is less than a semicircle; a major arc is more.</div>
+          <div class="def-block pink"><div class="def-label">Inscribed Angle Theorem</div>The angle subtended by an arc at the centre is twice the angle subtended at any point on the remaining part of the circle.</div>
+          <div class="def-block green"><div class="def-label">Angles in Same Segment</div>Angles subtended by the same arc in the same segment of a circle are equal.</div>
+          <div class="formula-grid">
+            <div class="formula-card"><div class="fc-name">Circumference</div><div class="fc-formula">C = 2πr</div><div class="fc-desc">Perimeter of the circle</div></div>
+            <div class="formula-card"><div class="fc-name">Area</div><div class="fc-formula">A = πr²</div><div class="fc-desc">Area enclosed by circle</div></div>
+            <div class="formula-card"><div class="fc-name">Arc Length</div><div class="fc-formula">l = (θ/360) × 2πr</div><div class="fc-desc">θ in degrees</div></div>
+            <div class="formula-card"><div class="fc-name">Sector Area</div><div class="fc-formula">A = (θ/360) × πr²</div><div class="fc-desc">Area of a sector</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 Circle Calculator</div>
+          <div class="field"><label>Radius (r)</label><input type="number" id="circ-r" value="7"></div>
+          <div class="field"><label>Central angle θ (degrees)</label><input type="number" id="circ-theta" value="60"></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="solveCircle()">Calculate</button></div>
+          <div class="result-box" id="circ-result">Enter radius and angle, then click Calculate...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── STATISTICS (9) ─── -->
+<div id="page-stats9" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 9</span> › Statistics</div>
+    <div class="topic-title">Statistics</div>
+    <div class="topic-desc">Statistics is the science of collecting, organising, analysing, and interpreting numerical data. The three measures of central tendency — mean, median, and mode — summarise data with a single value.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Measures of Central Tendency</div>
+          <div class="def-block"><div class="def-label">Mean (Arithmetic Average)</div>Sum of all observations divided by the total number of observations. Sensitive to extreme values (outliers). Mean = Σxᵢ / n</div>
+          <div class="def-block violet"><div class="def-label">Median</div>The middle value when data is arranged in ascending or descending order. Not affected by extreme values. For even n: average of two middle values.</div>
+          <div class="def-block pink"><div class="def-label">Mode</div>The value that occurs most frequently in the data set. A data set can have no mode, one mode (unimodal), or more than one mode (bimodal/multimodal).</div>
+          <div class="def-block green"><div class="def-label">Range</div>Difference between the maximum and minimum values: Range = Max − Min. A simple measure of spread/dispersion.</div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 Statistics Calculator</div>
+          <div class="tool-hint">Enter comma-separated numbers to compute all statistical measures.</div>
+          <div class="field"><label>Data values (comma-separated)</label><input type="text" id="stat-data" value="4, 7, 2, 9, 7, 3, 8, 7, 5, 10"></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="calcStats()">Calculate</button></div>
+          <div class="chips">
+            <span class="chip" onclick="setStatData('4,7,2,9,7,3,8,7,5,10')">Sample 1</span>
+            <span class="chip" onclick="setStatData('15,18,22,14,12,16,18,20,18,16')">Sample 2</span>
+          </div>
+          <div class="result-box" id="stat-result">Enter data above and click Calculate...</div>
+          <div class="canvas-wrap" style="margin-top:10px"><canvas id="stat-chart" height="180"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── PROBABILITY (9) ─── -->
+<div id="page-prob9" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 9</span> › Probability</div>
+    <div class="topic-title">Probability</div>
+    <div class="topic-desc">Probability measures the likelihood of an event occurring, expressed as a number between 0 (impossible) and 1 (certain). Based on experimental and theoretical approaches.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Definitions</div>
+          <div class="def-block"><div class="def-label">Experiment</div>Any action or process with well-defined outcomes. Example: tossing a coin, rolling a die.</div>
+          <div class="def-block violet"><div class="def-label">Sample Space (S)</div>The set of ALL possible outcomes of an experiment. Coin toss: S = {H, T}. Die: S = {1,2,3,4,5,6}.</div>
+          <div class="def-block pink"><div class="def-label">Event</div>A subset of the sample space. Example: getting an even number on a die: E = {2, 4, 6}.</div>
+          <div class="formula-grid">
+            <div class="formula-card"><div class="fc-name">Probability</div><div class="fc-formula">P(E) = n(E)/n(S)</div><div class="fc-desc">Favourable outcomes / Total outcomes</div></div>
+            <div class="formula-card"><div class="fc-name">Complement</div><div class="fc-formula">P(E') = 1 − P(E)</div><div class="fc-desc">Probability event does NOT happen</div></div>
+            <div class="formula-card"><div class="fc-name">Bounds</div><div class="fc-formula">0 ≤ P(E) ≤ 1</div><div class="fc-desc">Probability always between 0 and 1</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🎲 Probability Calculator</div>
+          <div class="field"><label>Total outcomes n(S)</label><input type="number" id="pr-total" value="6"></div>
+          <div class="field"><label>Favourable outcomes n(E)</label><input type="number" id="pr-fav" value="2"></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="calcProb()">Calculate</button></div>
+          <div class="chips">
+            <span class="chip" onclick="setProb(6,1)">Roll a 3 on die</span>
+            <span class="chip" onclick="setProb(2,1)">Heads on coin</span>
+            <span class="chip" onclick="setProb(52,4)">Ace from deck</span>
+          </div>
+          <div class="result-box" id="pr-result">Enter values and click Calculate...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     CLASS 10 TOPICS
+═══════════════════════════════════════════ -->
+
+<!-- ─── REAL NUMBERS (10) ─── -->
+<div id="page-real10" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 10</span> › Real Numbers</div>
+    <div class="topic-title">Real Numbers</div>
+    <div class="topic-desc">Class 10 real numbers builds on Euclid's Division Lemma to find HCF, explores the Fundamental Theorem of Arithmetic (prime factorisation), and proves the irrationality of numbers like √2.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Key Theorems</div>
+          <div class="def-block"><div class="def-label">Euclid's Division Lemma</div>For any two positive integers a and b, there exist unique integers q and r such that: a = bq + r, where 0 ≤ r &lt; b. Used to find HCF.</div>
+          <div class="def-block violet"><div class="def-label">Fundamental Theorem of Arithmetic</div>Every composite number can be expressed (factorised) as a product of primes in a unique way (ignoring order). This is the foundation for finding HCF and LCM.</div>
+          <div class="def-block pink"><div class="def-label">HCF via Prime Factorisation</div>HCF = product of the SMALLEST power of each common prime factor.</div>
+          <div class="def-block green"><div class="def-label">LCM via Prime Factorisation</div>LCM = product of the GREATEST power of each prime factor.</div>
+          <div class="def-block amber"><div class="def-label">HCF × LCM Relation</div>For any two positive integers a and b: HCF(a,b) × LCM(a,b) = a × b</div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 HCF & LCM Finder — Euclid's Algorithm</div>
+          <div class="fields-row"><div class="field"><label>Number A</label><input type="number" id="rn-a" value="252"></div><div class="field"><label>Number B</label><input type="number" id="rn-b" value="105"></div></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="findHCFLCM()">Find HCF & LCM</button></div>
+          <div class="result-box" id="rn-result">Enter two numbers and click Find...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── QUADRATIC EQUATIONS (10) ─── -->
+<div id="page-quad10" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 10</span> › Quadratic Equations</div>
+    <div class="topic-title">Quadratic Equations</div>
+    <div class="topic-desc">A quadratic equation is a polynomial equation of degree 2: ax² + bx + c = 0 (a ≠ 0). Every quadratic has exactly two roots (real or complex) determined by the discriminant.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Methods & Definitions</div>
+          <div class="def-block"><div class="def-label">Discriminant (D)</div>D = b² − 4ac. Determines the nature of roots: D > 0 → two distinct real roots; D = 0 → two equal real roots; D < 0 → no real roots (complex).</div>
+          <div class="def-block violet"><div class="def-label">Quadratic Formula</div>The roots of ax² + bx + c = 0 are: x = (−b ± √(b²−4ac)) / 2a. Works for ALL quadratics regardless of factorability.</div>
+          <div class="def-block pink"><div class="def-label">Vieta's Formulas</div>If α and β are roots: Sum of roots = α+β = −b/a. Product of roots = αβ = c/a. Useful for forming equations from given roots.</div>
+          <div class="formula-grid">
+            <div class="formula-card"><div class="fc-name">Quadratic Formula</div><div class="fc-formula">x = (−b ± √D) / 2a</div><div class="fc-desc">D = b²−4ac</div></div>
+            <div class="formula-card"><div class="fc-name">Sum of Roots</div><div class="fc-formula">α + β = −b/a</div><div class="fc-desc">From Vieta's formulas</div></div>
+            <div class="formula-card"><div class="fc-name">Product of Roots</div><div class="fc-formula">α · β = c/a</div><div class="fc-desc">From Vieta's formulas</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 Quadratic Solver — ax² + bx + c = 0</div>
+          <div class="fields-row3"><div class="field"><label>a</label><input type="number" id="qe-a" value="1"></div><div class="field"><label>b</label><input type="number" id="qe-b" value="-5"></div><div class="field"><label>c</label><input type="number" id="qe-c" value="6"></div></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="solveQuad()">Solve</button></div>
+          <div class="chips"><span class="chip" onclick="setQE(1,-5,6)">x²−5x+6</span><span class="chip" onclick="setQE(2,-7,3)">2x²−7x+3</span><span class="chip" onclick="setQE(1,0,-4)">x²−4</span><span class="chip" onclick="setQE(1,2,5)">x²+2x+5</span></div>
+          <div class="result-box" id="qe-result">Enter a, b, c and click Solve...</div>
+          <div class="canvas-wrap" style="margin-top:12px"><canvas id="qe-chart" height="180"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── AP (10) ─── -->
+<div id="page-ap10" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 10</span> › Arithmetic Progressions</div>
+    <div class="topic-title">Arithmetic Progressions</div>
+    <div class="topic-desc">An Arithmetic Progression (AP) is a sequence in which each term after the first is obtained by adding a fixed number (common difference d) to the previous term.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Definitions & Formulas</div>
+          <div class="def-block"><div class="def-label">Arithmetic Progression</div>A sequence a, a+d, a+2d, a+3d, … where 'a' is the first term and 'd' is the common difference. d can be positive, negative, or zero.</div>
+          <div class="def-block violet"><div class="def-label">Common Difference (d)</div>d = any term − previous term = aₙ − aₙ₋₁. It is constant throughout the sequence.</div>
+          <div class="formula-grid">
+            <div class="formula-card"><div class="fc-name">nth Term</div><div class="fc-formula">aₙ = a + (n−1)d</div><div class="fc-desc">a=first term, d=common diff</div></div>
+            <div class="formula-card"><div class="fc-name">Sum of n Terms</div><div class="fc-formula">Sₙ = n/2 × [2a + (n−1)d]</div><div class="fc-desc">Or Sₙ = n/2 × (a + aₙ)</div></div>
+            <div class="formula-card"><div class="fc-name">Sum (first+last)</div><div class="fc-formula">Sₙ = n(a + l)/2</div><div class="fc-desc">l = last term</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 AP Calculator</div>
+          <div class="fields-row"><div class="field"><label>First term (a)</label><input type="number" id="ap-a" value="3"></div><div class="field"><label>Common difference (d)</label><input type="number" id="ap-d" value="4"></div></div>
+          <div class="field"><label>Number of terms (n)</label><input type="number" id="ap-n" value="10"></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="calcAP()">Calculate AP</button></div>
+          <div class="result-box" id="ap-result">Enter AP parameters and click Calculate...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TRIGONOMETRY (10) ─── -->
+<div id="page-trig10" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 10</span> › Trigonometry</div>
+    <div class="topic-title">Trigonometry</div>
+    <div class="topic-desc">Trigonometry studies the relationships between the angles and sides of right triangles. The six trigonometric ratios (sin, cos, tan, cosec, sec, cot) are the foundation for advanced mathematics.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Trig Ratios — Definitions</div>
+          <div class="def-block"><div class="def-label">sin θ</div>Opposite / Hypotenuse. The ratio of the side opposite to angle θ to the longest side (hypotenuse) of the right triangle.</div>
+          <div class="def-block violet"><div class="def-label">cos θ</div>Adjacent / Hypotenuse. The ratio of the side adjacent to angle θ to the hypotenuse.</div>
+          <div class="def-block pink"><div class="def-label">tan θ</div>Opposite / Adjacent = sin θ / cos θ. The ratio of the opposite side to the adjacent side.</div>
+          <div class="formula-grid">
+            <div class="formula-card"><div class="fc-name">cosec θ</div><div class="fc-formula">1/sin θ = H/O</div><div class="fc-desc">Reciprocal of sine</div></div>
+            <div class="formula-card"><div class="fc-name">sec θ</div><div class="fc-formula">1/cos θ = H/A</div><div class="fc-desc">Reciprocal of cosine</div></div>
+            <div class="formula-card"><div class="fc-name">cot θ</div><div class="fc-formula">1/tan θ = A/O</div><div class="fc-desc">Reciprocal of tangent</div></div>
+            <div class="formula-card"><div class="fc-name">Pythagorean ID</div><div class="fc-formula">sin²θ + cos²θ = 1</div><div class="fc-desc">Fundamental identity</div></div>
+            <div class="formula-card"><div class="fc-name">Identity 2</div><div class="fc-formula">1 + tan²θ = sec²θ</div><div class="fc-desc">Derived from sin²+cos²=1</div></div>
+            <div class="formula-card"><div class="fc-name">Identity 3</div><div class="fc-formula">1 + cot²θ = cosec²θ</div><div class="fc-desc">Third Pythagorean identity</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 Trig Calculator</div>
+          <div class="tool-hint">Enter an angle to see all six trigonometric ratios and verify identities.</div>
+          <div class="field"><label>Angle θ (degrees)</label><input type="number" id="trig-angle" value="30"></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="calcTrig()">Calculate</button></div>
+          <div class="chips"><span class="chip" onclick="setTrigAngle(30)">30°</span><span class="chip" onclick="setTrigAngle(45)">45°</span><span class="chip" onclick="setTrigAngle(60)">60°</span><span class="chip" onclick="setTrigAngle(90)">90°</span></div>
+          <div class="result-box" id="trig-result">Enter angle and click Calculate...</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📋 Standard Angles Table</div>
+          <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;font-family:var(--mono)">
+            <tr style="background:var(--surface2)"><th style="padding:8px;border:1px solid var(--border)">Ratio</th><th style="padding:8px;border:1px solid var(--border)">0°</th><th style="padding:8px;border:1px solid var(--border)">30°</th><th style="padding:8px;border:1px solid var(--border)">45°</th><th style="padding:8px;border:1px solid var(--border)">60°</th><th style="padding:8px;border:1px solid var(--border)">90°</th></tr>
+            <tr><td style="padding:8px;border:1px solid var(--border);font-weight:600;color:var(--blue)">sin</td><td style="padding:8px;border:1px solid var(--border)">0</td><td style="padding:8px;border:1px solid var(--border)">1/2</td><td style="padding:8px;border:1px solid var(--border)">1/√2</td><td style="padding:8px;border:1px solid var(--border)">√3/2</td><td style="padding:8px;border:1px solid var(--border)">1</td></tr>
+            <tr style="background:var(--surface2)"><td style="padding:8px;border:1px solid var(--border);font-weight:600;color:var(--violet)">cos</td><td style="padding:8px;border:1px solid var(--border)">1</td><td style="padding:8px;border:1px solid var(--border)">√3/2</td><td style="padding:8px;border:1px solid var(--border)">1/√2</td><td style="padding:8px;border:1px solid var(--border)">1/2</td><td style="padding:8px;border:1px solid var(--border)">0</td></tr>
+            <tr><td style="padding:8px;border:1px solid var(--border);font-weight:600;color:var(--pink)">tan</td><td style="padding:8px;border:1px solid var(--border)">0</td><td style="padding:8px;border:1px solid var(--border)">1/√3</td><td style="padding:8px;border:1px solid var(--border)">1</td><td style="padding:8px;border:1px solid var(--border)">√3</td><td style="padding:8px;border:1px solid var(--border)">∞</td></tr>
+          </table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── COORDINATE GEOMETRY (10) ─── -->
+<div id="page-coord10" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 10</span> › Coordinate Geometry</div>
+    <div class="topic-title">Coordinate Geometry — Class 10</div>
+    <div class="topic-desc">Extends Class 9 concepts with the Section Formula (dividing a line segment in a ratio), the Area of a Triangle from coordinates, and collinearity of points.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Section Formula & Area</div>
+          <div class="def-block"><div class="def-label">Section Formula (Internal Division)</div>Point P dividing A(x₁,y₁) to B(x₂,y₂) in ratio m:n is P = ((mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n)).</div>
+          <div class="def-block violet"><div class="def-label">Midpoint (m=n=1)</div>M = ((x₁+x₂)/2, (y₁+y₂)/2). Special case of section formula when the point bisects the segment.</div>
+          <div class="def-block pink"><div class="def-label">Area of Triangle</div>Area = ½|x₁(y₂−y₃) + x₂(y₃−y₁) + x₃(y₁−y₂)|. If area = 0, the three points are collinear.</div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 Section Formula Calculator</div>
+          <div class="fields-row"><div class="field"><label>x₁</label><input type="number" id="sf-x1" value="1"></div><div class="field"><label>y₁</label><input type="number" id="sf-y1" value="2"></div></div>
+          <div class="fields-row"><div class="field"><label>x₂</label><input type="number" id="sf-x2" value="7"></div><div class="field"><label>y₂</label><input type="number" id="sf-y2" value="5"></div></div>
+          <div class="fields-row"><div class="field"><label>Ratio m</label><input type="number" id="sf-m" value="2"></div><div class="field"><label>Ratio n</label><input type="number" id="sf-n" value="1"></div></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="sectionFormula()">Find Point</button></div>
+          <div class="result-box" id="sf-result">Enter values and click Find Point...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CIRCLES (10) ─── -->
+<div id="page-circles10" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 10</span> › Circles & Tangents</div>
+    <div class="topic-title">Circles & Tangents</div>
+    <div class="topic-desc">A tangent to a circle touches it at exactly one point (point of tangency). Key theorems about tangents from external points are essential for board exams.</div>
+  </div>
+  <div class="topic-body">
+    <div class="card">
+      <div class="card-title">📚 Tangent Theorems</div>
+      <div class="def-block"><div class="def-label">Tangent ⊥ Radius</div>The tangent to a circle at any point is perpendicular to the radius drawn to that point. This is the most fundamental tangent property.</div>
+      <div class="def-block violet"><div class="def-label">Equal Tangents from External Point</div>The lengths of the two tangents drawn from an external point to a circle are equal. If PA and PB are tangents from P, then PA = PB.</div>
+      <div class="formula-grid">
+        <div class="formula-card"><div class="fc-name">Tangent Length</div><div class="fc-formula">PT = √(PO² − r²)</div><div class="fc-desc">P=external point, O=centre, r=radius</div></div>
+        <div class="formula-card"><div class="fc-name">Tangent-Secant</div><div class="fc-formula">PT² = PA × PB</div><div class="fc-desc">Tangent-secant theorem</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── VOLUMES (10) ─── -->
+<div id="page-vol10" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 10</span> › Surface Areas & Volumes</div>
+    <div class="topic-title">Surface Areas & Volumes</div>
+    <div class="topic-desc">3D geometry formulas for calculating surface areas and volumes of common solids: cuboid, cube, cylinder, cone, sphere, and hemisphere.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📐 All Formulas</div>
+          <div class="formula-grid">
+            <div class="formula-card"><div class="fc-name">Cube</div><div class="fc-formula">SA = 6a²  V = a³</div><div class="fc-desc">a = side length</div></div>
+            <div class="formula-card"><div class="fc-name">Cuboid</div><div class="fc-formula">SA = 2(lb+bh+hl)  V = lbh</div><div class="fc-desc">l=length, b=breadth, h=height</div></div>
+            <div class="formula-card"><div class="fc-name">Cylinder</div><div class="fc-formula">CSA = 2πrh  V = πr²h</div><div class="fc-desc">TSA = 2πr(r+h)</div></div>
+            <div class="formula-card"><div class="fc-name">Cone</div><div class="fc-formula">CSA = πrl  V = ⅓πr²h</div><div class="fc-desc">l = slant height = √(r²+h²)</div></div>
+            <div class="formula-card"><div class="fc-name">Sphere</div><div class="fc-formula">SA = 4πr²  V = ⁴⁄₃πr³</div><div class="fc-desc">r = radius</div></div>
+            <div class="formula-card"><div class="fc-name">Hemisphere</div><div class="fc-formula">CSA = 2πr²  V = ⅔πr³</div><div class="fc-desc">TSA = 3πr²</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 3D Shape Calculator</div>
+          <div class="field"><label>Shape</label>
+            <select id="vol-shape">
+              <option value="sphere">Sphere</option><option value="cylinder">Cylinder</option><option value="cone">Cone</option><option value="cube">Cube</option>
+            </select>
+          </div>
+          <div class="fields-row"><div class="field"><label>Radius / Side (r or a)</label><input type="number" id="vol-r" value="5"></div><div class="field"><label>Height (h) — cylinder/cone</label><input type="number" id="vol-h" value="10"></div></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="calcVol()">Calculate</button></div>
+          <div class="result-box" id="vol-result">Select shape and enter dimensions...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── STATS (10) ─── -->
+<div id="page-stats10" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 10</span> › Statistics</div>
+    <div class="topic-title">Statistics — Grouped Data</div>
+    <div class="topic-desc">Class 10 statistics covers mean, median, and mode for grouped (frequency distribution) data using formulas involving class intervals, frequencies, and cumulative frequencies.</div>
+  </div>
+  <div class="topic-body">
+    <div class="card">
+      <div class="card-title">📚 Grouped Data Formulas</div>
+      <div class="def-block"><div class="def-label">Mean — Direct Method</div>Mean = Σ(fᵢxᵢ) / Σfᵢ, where xᵢ is the class mark (midpoint) and fᵢ is the frequency.</div>
+      <div class="def-block violet"><div class="def-label">Median — Grouped Data</div>Median = l + [(n/2 − cf)/f] × h, where l=lower class boundary, cf=cumulative frequency before median class, f=frequency of median class, h=class width.</div>
+      <div class="def-block pink"><div class="def-label">Mode — Grouped Data</div>Mode = l + [(f₁ − f₀)/(2f₁ − f₀ − f₂)] × h, where f₁=modal class frequency, f₀=preceding class frequency, f₂=succeeding class frequency.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     CLASS 11 TOPICS
+═══════════════════════════════════════════ -->
+
+<!-- ─── SETS ─── -->
+<div id="page-sets11" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 11</span> › Sets</div>
+    <div class="topic-title">Sets</div>
+    <div class="topic-desc">A set is a well-defined collection of distinct objects. Set theory forms the language of modern mathematics and logic — operations like union, intersection, and complement describe relationships between collections.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Definitions</div>
+          <div class="def-block"><div class="def-label">Set</div>A well-defined collection of distinct objects, called elements. Sets are denoted by capital letters; elements are listed in curly braces: A = {1, 2, 3}.</div>
+          <div class="def-block violet"><div class="def-label">Subset (⊆)</div>A ⊆ B if every element of A is also in B. Every set is a subset of itself. The empty set ∅ is a subset of every set.</div>
+          <div class="def-block pink"><div class="def-label">Union (A ∪ B)</div>The set of ALL elements that belong to A, or B, or both. A ∪ B = {x : x ∈ A or x ∈ B}.</div>
+          <div class="def-block green"><div class="def-label">Intersection (A ∩ B)</div>The set of elements common to BOTH A and B. A ∩ B = {x : x ∈ A and x ∈ B}.</div>
+          <div class="def-block amber"><div class="def-label">Complement (A')</div>All elements in the Universal set U that are NOT in A. A' = {x ∈ U : x ∉ A}.</div>
+          <div class="def-block"><div class="def-label">De Morgan's Laws</div>(A ∪ B)' = A' ∩ B'   and   (A ∩ B)' = A' ∪ B'</div>
+        </div>
+        <div class="formula-grid">
+          <div class="formula-card"><div class="fc-name">n(A ∪ B)</div><div class="fc-formula">n(A)+n(B)−n(A∩B)</div><div class="fc-desc">Addition principle for sets</div></div>
+          <div class="formula-card"><div class="fc-name">Power Set |P(A)|</div><div class="fc-formula">2ⁿ subsets</div><div class="fc-desc">n = number of elements in A</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 Set Operations Calculator</div>
+          <div class="tool-hint">Enter space-separated numbers for each set.</div>
+          <div class="field"><label>Set A (space-separated)</label><input type="text" id="set-a" value="1 2 3 4 5"></div>
+          <div class="field"><label>Set B (space-separated)</label><input type="text" id="set-b" value="3 4 5 6 7"></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="calcSets()">Compute All Operations</button></div>
+          <div class="result-box" id="set-result">Enter sets and click Compute...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FUNCTIONS ─── -->
+<div id="page-func11" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 11</span> › Functions</div>
+    <div class="topic-title">Relations & Functions</div>
+    <div class="topic-desc">A function is a special relation where every element in the domain is associated with exactly one element in the codomain. Functions are the most important concept in all of mathematics.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Definitions</div>
+          <div class="def-block"><div class="def-label">Relation</div>A relation from set A to set B is any subset of A × B (Cartesian product). It's a set of ordered pairs (a, b) where a ∈ A, b ∈ B.</div>
+          <div class="def-block violet"><div class="def-label">Function</div>A relation f: A → B where EVERY element of A (domain) maps to EXACTLY ONE element of B (codomain). Notation: f(x) = expression.</div>
+          <div class="def-block pink"><div class="def-label">Domain</div>The set of all valid input values for which the function is defined. For f(x) = √x, domain = [0, ∞).</div>
+          <div class="def-block green"><div class="def-label">Range</div>The set of all actual output values the function produces. Range ⊆ Codomain.</div>
+          <div class="def-block amber"><div class="def-label">Types of Functions</div>One-one (injective): different inputs → different outputs. Onto (surjective): every element in codomain is mapped to. Bijective: both one-one and onto.</div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">📈 Function Plotter</div>
+          <div class="tool-hint">Enter a JS expression using x. Examples: x*x, Math.sin(x), Math.abs(x)</div>
+          <div class="field"><label>f(x) = </label><input type="text" id="fn-expr" value="x*x - 3*x + 2"></div>
+          <div class="fields-row"><div class="field"><label>x from</label><input type="number" id="fn-lo" value="-3"></div><div class="field"><label>x to</label><input type="number" id="fn-hi" value="5"></div></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="plotFunction()">Plot f(x)</button></div>
+          <div class="chips"><span class="chip" onclick="setFn('x*x')">x²</span><span class="chip" onclick="setFn('x*x*x')">x³</span><span class="chip" onclick="setFn('Math.sin(x)')">sin(x)</span><span class="chip" onclick="setFn('Math.abs(x)')">|x|</span><span class="chip" onclick="setFn('1/x')">1/x</span></div>
+          <div class="canvas-wrap"><canvas id="fn-chart" height="220"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TRIG FUNCTIONS (11) ─── -->
+<div id="page-trig11" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 11</span> › Trigonometric Functions</div>
+    <div class="topic-title">Trigonometric Functions</div>
+    <div class="topic-desc">Class 11 trigonometry extends ratios to functions defined on the unit circle, covering all real angles. Includes compound angle formulas, double angle, and transformation identities.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Compound Angle Formulas</div>
+          <div class="def-block"><div class="def-label">sin(A+B)</div>sin A cos B + cos A sin B</div>
+          <div class="def-block violet"><div class="def-label">cos(A+B)</div>cos A cos B − sin A sin B</div>
+          <div class="def-block pink"><div class="def-label">tan(A+B)</div>(tan A + tan B) / (1 − tan A tan B)</div>
+          <div class="def-block green"><div class="def-label">Double Angle — sin 2A</div>2 sin A cos A</div>
+          <div class="def-block amber"><div class="def-label">Double Angle — cos 2A</div>cos²A − sin²A = 1 − 2sin²A = 2cos²A − 1</div>
+          <div class="def-block"><div class="def-label">Half Angle — sin²(A/2)</div>(1 − cos A) / 2</div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">📈 Trig Function Grapher</div>
+          <div class="field"><label>Function</label>
+            <select id="trig-fn"><option value="sin">sin(x)</option><option value="cos">cos(x)</option><option value="tan">tan(x)</option></select>
+          </div>
+          <div class="fields-row"><div class="field"><label>Amplitude A</label><input type="number" id="trig-amp" value="1" step="0.5"></div><div class="field"><label>Period multiplier B</label><input type="number" id="trig-period" value="1" step="0.5"></div></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="plotTrig()">Plot A·f(Bx)</button></div>
+          <div class="canvas-wrap"><canvas id="trig-chart" height="200"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── COMPLEX NUMBERS ─── -->
+<div id="page-complex11" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 11</span> › Complex Numbers</div>
+    <div class="topic-title">Complex Numbers</div>
+    <div class="topic-desc">Complex numbers extend the real number system by introducing i = √(−1). Every complex number z = a + bi has a real part (a) and an imaginary part (b). They enable solving equations with no real roots.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Definitions & Operations</div>
+          <div class="def-block"><div class="def-label">Imaginary Unit (i)</div>i = √(−1), so i² = −1, i³ = −i, i⁴ = 1. The powers of i cycle with period 4.</div>
+          <div class="def-block violet"><div class="def-label">Complex Number</div>z = a + bi where a = Re(z) is the real part and b = Im(z) is the imaginary part. a, b ∈ ℝ.</div>
+          <div class="def-block pink"><div class="def-label">Conjugate (z̄)</div>If z = a + bi, then z̄ = a − bi. Note: z · z̄ = a² + b² = |z|². Used to rationalise complex denominators.</div>
+          <div class="def-block green"><div class="def-label">Modulus |z|</div>|z| = √(a² + b²). The distance of z from the origin in the Argand plane.</div>
+          <div class="def-block amber"><div class="def-label">Argument arg(z)</div>θ = tan⁻¹(b/a). The angle the complex number makes with the positive real axis (−π < θ ≤ π).</div>
+          <div class="formula-grid">
+            <div class="formula-card"><div class="fc-name">Addition</div><div class="fc-formula">(a+bi)+(c+di) = (a+c)+(b+d)i</div><div class="fc-desc">Add real and imaginary parts</div></div>
+            <div class="formula-card"><div class="fc-name">Multiplication</div><div class="fc-formula">(a+bi)(c+di) = (ac−bd)+(ad+bc)i</div><div class="fc-desc">FOIL, replace i²=−1</div></div>
+            <div class="formula-card"><div class="fc-name">Division</div><div class="fc-formula">z₁/z₂ = (z₁·z̄₂)/|z₂|²</div><div class="fc-desc">Multiply by conjugate of denominator</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 Complex Number Calculator</div>
+          <div class="fields-row"><div class="field"><label>z₁ = a + bi, enter a</label><input type="number" id="cx-a1" value="3"></div><div class="field"><label>b</label><input type="number" id="cx-b1" value="4"></div></div>
+          <div class="fields-row"><div class="field"><label>z₂ = c + di, enter c</label><input type="number" id="cx-a2" value="1"></div><div class="field"><label>d</label><input type="number" id="cx-b2" value="-2"></div></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="calcComplex()">Compute All</button></div>
+          <div class="result-box" id="cx-result">Enter complex numbers and click Compute...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── PERMUTATIONS & COMBINATIONS ─── -->
+<div id="page-perm11" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 11</span> › Permutations & Combinations</div>
+    <div class="topic-title">Permutations & Combinations</div>
+    <div class="topic-desc">Permutations count ordered arrangements; combinations count unordered selections. They are the tools of counting in probability, algebra, and computer science.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Definitions</div>
+          <div class="def-block"><div class="def-label">Factorial (n!)</div>n! = n × (n−1) × (n−2) × … × 2 × 1. Represents the number of ways to arrange n distinct objects. 0! = 1 by definition.</div>
+          <div class="def-block violet"><div class="def-label">Permutation ⁿPᵣ</div>Number of ways to arrange r objects from n distinct objects where ORDER MATTERS. ⁿPᵣ = n! / (n−r)!</div>
+          <div class="def-block pink"><div class="def-label">Combination ⁿCᵣ</div>Number of ways to select r objects from n distinct objects where ORDER DOES NOT MATTER. ⁿCᵣ = n! / [r!(n−r)!]</div>
+          <div class="def-block green"><div class="def-label">Relationship</div>ⁿPᵣ = r! × ⁿCᵣ. Every combination multiplied by the arrangements of the r chosen items gives a permutation.</div>
+          <div class="formula-grid">
+            <div class="formula-card"><div class="fc-name">ⁿPᵣ</div><div class="fc-formula">n! / (n−r)!</div><div class="fc-desc">Ordered arrangements</div></div>
+            <div class="formula-card"><div class="fc-name">ⁿCᵣ</div><div class="fc-formula">n! / [r!(n−r)!]</div><div class="fc-desc">Unordered selections</div></div>
+            <div class="formula-card"><div class="fc-name">ⁿC₀ = ⁿCₙ</div><div class="fc-formula">= 1</div><div class="fc-desc">Select none or all</div></div>
+            <div class="formula-card"><div class="fc-name">ⁿCᵣ = ⁿCₙ₋ᵣ</div><div class="fc-formula">Symmetry property</div><div class="fc-desc">Select r = reject (n−r)</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 P & C Calculator</div>
+          <div class="fields-row"><div class="field"><label>n (total objects)</label><input type="number" id="pc-n" value="10" min="0"></div><div class="field"><label>r (choose/arrange)</label><input type="number" id="pc-r" value="3" min="0"></div></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="calcPC()">Calculate</button></div>
+          <div class="chips"><span class="chip" onclick="setPC(5,2)">n=5,r=2</span><span class="chip" onclick="setPC(10,3)">n=10,r=3</span><span class="chip" onclick="setPC(52,5)">n=52,r=5</span></div>
+          <div class="result-box" id="pc-result">Enter n and r, then click Calculate...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── BINOMIAL THEOREM ─── -->
+<div id="page-binom11" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 11</span> › Binomial Theorem</div>
+    <div class="topic-title">Binomial Theorem</div>
+    <div class="topic-desc">The Binomial Theorem provides a formula for expanding (a + b)ⁿ for any positive integer n, without multiplying out term by term. Binomial coefficients ⁿCᵣ are the expansion's coefficients.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Theorem & Terms</div>
+          <div class="def-block"><div class="def-label">Binomial Theorem</div>(a + b)ⁿ = Σₖ₌₀ⁿ ⁿCₖ · aⁿ⁻ᵏ · bᵏ = ⁿC₀aⁿ + ⁿC₁aⁿ⁻¹b + … + ⁿCₙbⁿ</div>
+          <div class="def-block violet"><div class="def-label">General Term Tᵣ₊₁</div>Tᵣ₊₁ = ⁿCᵣ · aⁿ⁻ʳ · bʳ. The (r+1)th term in the expansion. Used to find any specific term without full expansion.</div>
+          <div class="def-block pink"><div class="def-label">Middle Term</div>For (a+b)ⁿ: if n is even, middle term is T_{n/2+1}. If n is odd, there are two middle terms T_{(n+1)/2} and T_{(n+3)/2}.</div>
+          <div class="def-block green"><div class="def-label">Pascal's Triangle</div>The coefficients ⁿC₀, ⁿC₁, …, ⁿCₙ form the nth row of Pascal's Triangle. Each entry = sum of the two entries above it.</div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 Binomial Expansion — (a + bx)ⁿ</div>
+          <div class="fields-row3"><div class="field"><label>a (constant)</label><input type="number" id="bn-a" value="1"></div><div class="field"><label>b (coefficient of x)</label><input type="number" id="bn-b" value="1"></div><div class="field"><label>n (power)</label><input type="number" id="bn-n" value="5" min="0" max="15"></div></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="expandBinom()">Expand</button></div>
+          <div class="result-box" id="bn-result">Enter values and click Expand...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SEQUENCES & SERIES ─── -->
+<div id="page-seq11" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 11</span> › Sequences & Series</div>
+    <div class="topic-title">Sequences & Series</div>
+    <div class="topic-desc">A sequence is an ordered list of numbers following a pattern. A series is the sum of a sequence. AP and GP are the two key sequences in Class 11.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 GP Definitions & Formulas</div>
+          <div class="def-block"><div class="def-label">Geometric Progression (GP)</div>A sequence a, ar, ar², ar³, … where each term is obtained by multiplying the previous term by a fixed ratio r (common ratio). r = any term / previous term.</div>
+          <div class="def-block violet"><div class="def-label">Common Ratio (r)</div>r = aₙ / aₙ₋₁. If |r| > 1, terms grow; if |r| < 1, terms shrink; if r = 1, all terms equal a.</div>
+          <div class="formula-grid">
+            <div class="formula-card"><div class="fc-name">nth Term (GP)</div><div class="fc-formula">aₙ = a · rⁿ⁻¹</div><div class="fc-desc">a=first term, r=common ratio</div></div>
+            <div class="formula-card"><div class="fc-name">Sum n Terms (r≠1)</div><div class="fc-formula">Sₙ = a(rⁿ−1)/(r−1)</div><div class="fc-desc">For r ≠ 1</div></div>
+            <div class="formula-card"><div class="fc-name">Infinite GP Sum</div><div class="fc-formula">S∞ = a/(1−r), |r|&lt;1</div><div class="fc-desc">Only if |r| < 1 (converges)</div></div>
+            <div class="formula-card"><div class="fc-name">Special Sums</div><div class="fc-formula">Σn = n(n+1)/2</div><div class="fc-desc">Sum of first n natural numbers</div></div>
+            <div class="formula-card"><div class="fc-name">Σn²</div><div class="fc-formula">n(n+1)(2n+1)/6</div><div class="fc-desc">Sum of squares</div></div>
+            <div class="formula-card"><div class="fc-name">Σn³</div><div class="fc-formula">[n(n+1)/2]²</div><div class="fc-desc">Sum of cubes</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 GP Calculator</div>
+          <div class="fields-row"><div class="field"><label>First term (a)</label><input type="number" id="gp-a" value="2"></div><div class="field"><label>Common ratio (r)</label><input type="number" id="gp-r" value="3" step="0.1"></div></div>
+          <div class="field"><label>Number of terms (n)</label><input type="number" id="gp-n" value="6"></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="calcGP()">Calculate GP</button></div>
+          <div class="result-box" id="gp-result">Enter GP parameters and click Calculate...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CONIC SECTIONS ─── -->
+<div id="page-conics11" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 11</span> › Conic Sections</div>
+    <div class="topic-title">Conic Sections</div>
+    <div class="topic-desc">Conics are curves formed by the intersection of a plane with a double cone. The four conics — circle, parabola, ellipse, and hyperbola — have elegant equations and appear in physics, astronomy, and engineering.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Standard Equations</div>
+          <div class="def-block"><div class="def-label">Circle</div>x² + y² = r². Centre (0,0), radius r. General form: (x−h)² + (y−k)² = r², centre (h,k).</div>
+          <div class="def-block violet"><div class="def-label">Parabola</div>y² = 4ax (opens right, focus at (a,0)) or x² = 4ay (opens up, focus at (0,a)). A parabola is the locus of points equidistant from focus and directrix.</div>
+          <div class="def-block pink"><div class="def-label">Ellipse</div>x²/a² + y²/b² = 1, a > b > 0. Two foci at (±c, 0) where c² = a²−b². Eccentricity e = c/a < 1.</div>
+          <div class="def-block green"><div class="def-label">Hyperbola</div>x²/a² − y²/b² = 1. Two foci at (±c, 0) where c² = a²+b². Eccentricity e = c/a > 1. Has two branches and two asymptotes y = ±(b/a)x.</div>
+        </div>
+        <div class="formula-grid">
+          <div class="formula-card"><div class="fc-name">Circle area</div><div class="fc-formula">A = πr²</div><div class="fc-desc">Eccentricity e = 0</div></div>
+          <div class="formula-card"><div class="fc-name">Ellipse area</div><div class="fc-formula">A = πab</div><div class="fc-desc">Semi-axes a and b</div></div>
+          <div class="formula-card"><div class="fc-name">Parabola focus</div><div class="fc-formula">y² = 4ax → F(a,0)</div><div class="fc-desc">Directrix: x = −a</div></div>
+          <div class="formula-card"><div class="fc-name">Eccentricity</div><div class="fc-formula">e = c/a</div><div class="fc-desc">e&lt;1 ellipse, e=1 parabola, e&gt;1 hyperbola</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">📈 Conic Plotter</div>
+          <div class="field"><label>Conic type</label>
+            <select id="con-type" onchange="updateConicUI()">
+              <option value="circle">Circle: x² + y² = r²</option>
+              <option value="parabola">Parabola: y² = 4ax</option>
+              <option value="ellipse">Ellipse: x²/a² + y²/b² = 1</option>
+              <option value="hyperbola">Hyperbola: x²/a² − y²/b² = 1</option>
+            </select>
+          </div>
+          <div class="fields-row" id="con-params">
+            <div class="field"><label id="con-la">r (radius)</label><input type="number" id="con-a" value="4" step="0.5"></div>
+            <div class="field"><label id="con-lb">b (for ellipse/hyperbola)</label><input type="number" id="con-b" value="3" step="0.5"></div>
+          </div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="plotConic()">Plot Conic</button></div>
+          <div class="result-box" id="con-result" style="margin-bottom:10px"></div>
+          <div class="canvas-wrap"><canvas id="con-chart" height="220"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CALCULUS ─── -->
+<div id="page-calculus11" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 11</span> › Limits & Derivatives</div>
+    <div class="topic-title">Limits & Derivatives</div>
+    <div class="topic-desc">Calculus studies change. The limit is the foundation — it defines what a function approaches as the input approaches a value. The derivative measures the instantaneous rate of change.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Definitions</div>
+          <div class="def-block"><div class="def-label">Limit</div>lim_{x→a} f(x) = L means: as x gets arbitrarily close to a (without equalling a), f(x) gets arbitrarily close to L. The limit may exist even if f(a) is not defined.</div>
+          <div class="def-block violet"><div class="def-label">Continuity</div>A function is continuous at x = a if: (1) f(a) exists, (2) lim_{x→a} f(x) exists, (3) lim_{x→a} f(x) = f(a). All three conditions must hold.</div>
+          <div class="def-block pink"><div class="def-label">Derivative — First Principles</div>f'(x) = lim_{h→0} [f(x+h) − f(x)] / h. The derivative is the slope of the tangent line to f(x) at point x.</div>
+          <div class="def-block green"><div class="def-label">Geometric Meaning</div>f'(a) is the slope of the tangent to the curve y = f(x) at the point (a, f(a)). Positive f' means increasing, negative f' means decreasing.</div>
+          <div class="formula-grid">
+            <div class="formula-card"><div class="fc-name">Power Rule</div><div class="fc-formula">d/dx(xⁿ) = nxⁿ⁻¹</div><div class="fc-desc">Most used differentiation rule</div></div>
+            <div class="formula-card"><div class="fc-name">Constant Rule</div><div class="fc-formula">d/dx(c) = 0</div><div class="fc-desc">Derivative of constant is zero</div></div>
+            <div class="formula-card"><div class="fc-name">Sum Rule</div><div class="fc-formula">d/dx(f+g) = f'+g'</div><div class="fc-desc">Differentiate term by term</div></div>
+            <div class="formula-card"><div class="fc-name">Product Rule</div><div class="fc-formula">(fg)' = f'g + fg'</div><div class="fc-desc">Differentiate products</div></div>
+            <div class="formula-card"><div class="fc-name">d/dx(sin x)</div><div class="fc-formula">= cos x</div><div class="fc-desc">Trig derivative</div></div>
+            <div class="formula-card"><div class="fc-name">d/dx(cos x)</div><div class="fc-formula">= −sin x</div><div class="fc-desc">Trig derivative</div></div>
+            <div class="formula-card"><div class="fc-name">d/dx(eˣ)</div><div class="fc-formula">= eˣ</div><div class="fc-desc">Exponential derivative</div></div>
+            <div class="formula-card"><div class="fc-name">d/dx(ln x)</div><div class="fc-formula">= 1/x</div><div class="fc-desc">Natural log derivative</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 Derivative Calculator</div>
+          <div class="tool-hint">Computes numerical derivative using the limit definition. Enter a JS expression in x.</div>
+          <div class="field"><label>f(x) = </label><input type="text" id="calc-fn" value="x*x*x - 3*x"></div>
+          <div class="field"><label>Find f'(x) at x =</label><input type="number" id="calc-x" value="2" step="0.5"></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="calcDerivative()">Differentiate</button></div>
+          <div class="chips"><span class="chip" onclick="setCalc('x*x','2')">x²</span><span class="chip" onclick="setCalc('x*x*x','1')">x³ at x=1</span><span class="chip" onclick="setCalc('Math.sin(x)','0')">sin(x) at 0</span><span class="chip" onclick="setCalc('Math.exp(x)','1')">eˣ at 1</span></div>
+          <div class="result-box" id="calc-result">Enter function and point, then click Differentiate...</div>
+          <div class="canvas-wrap" style="margin-top:12px"><canvas id="calc-chart" height="200"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── PROBABILITY (11) ─── -->
+<div id="page-prob11" class="topic-page">
+  <div class="topic-header">
+    <div class="breadcrumb"><span onclick="showHome()">Home</span> › <span>Class 11</span> › Probability</div>
+    <div class="topic-title">Probability — Axiomatic Approach</div>
+    <div class="topic-desc">Class 11 probability formalises the subject using Kolmogorov's axioms and introduces conditional probability, independent events, and Bayes' theorem.</div>
+  </div>
+  <div class="topic-body">
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">📚 Axiomatic Probability</div>
+          <div class="def-block"><div class="def-label">Kolmogorov's Axioms</div>(1) P(A) ≥ 0 for every event A. (2) P(S) = 1 (certain event). (3) For mutually exclusive events: P(A ∪ B) = P(A) + P(B).</div>
+          <div class="def-block violet"><div class="def-label">Conditional Probability</div>P(A|B) = P(A ∩ B) / P(B), P(B) > 0. The probability of A occurring GIVEN that B has already occurred.</div>
+          <div class="def-block pink"><div class="def-label">Independent Events</div>A and B are independent if P(A ∩ B) = P(A) · P(B). Knowledge that B occurred does not change the probability of A.</div>
+          <div class="def-block green"><div class="def-label">Bayes' Theorem</div>P(A|B) = P(B|A)·P(A) / P(B). Used to update probabilities based on new evidence. Foundation of machine learning.</div>
+          <div class="formula-grid">
+            <div class="formula-card"><div class="fc-name">Addition Rule</div><div class="fc-formula">P(A∪B) = P(A)+P(B)−P(A∩B)</div><div class="fc-desc">General union formula</div></div>
+            <div class="formula-card"><div class="fc-name">Multiplication Rule</div><div class="fc-formula">P(A∩B) = P(A|B)·P(B)</div><div class="fc-desc">General intersection</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-section">
+          <div class="tool-title">🔬 Conditional Probability Calculator</div>
+          <div class="fields-row"><div class="field"><label>P(A)</label><input type="number" id="cp-pa" value="0.4" step="0.01" min="0" max="1"></div><div class="field"><label>P(B)</label><input type="number" id="cp-pb" value="0.5" step="0.01" min="0" max="1"></div></div>
+          <div class="field"><label>P(A ∩ B)</label><input type="number" id="cp-pab" value="0.2" step="0.01" min="0" max="1"></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="calcCondProb()">Calculate</button></div>
+          <div class="result-box" id="cp-result">Enter probabilities and click Calculate...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT — ALL CALCULATORS
+═══════════════════════════════════════════ -->
+<script>
+// ─── NAVIGATION ───────────────────────────────
+function showHome() {
+  document.querySelectorAll('.topic-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-home').classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.querySelector('.nav-item').classList.add('active');
+}
+
+function showTopic(id) {
+  document.querySelectorAll('.topic-page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  if (page) { page.classList.add('active'); page.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  const btns = document.querySelectorAll('.nav-item');
+  btns.forEach(b => { if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(id)) b.classList.add('active'); });
+}
+
+// ─── CHART REGISTRY ───────────────────────────
+const charts = {};
+function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
+
+function safeChart(id, ctx, config) {
+  try {
+    if (typeof Chart === 'undefined') throw new Error('Chart.js not loaded');
+    charts[id] = new Chart(ctx, config);
+  } catch (e) {
+    const wrap = ctx.canvas.closest('.canvas-wrap');
+    if (wrap) wrap.innerHTML = '<div style="padding:30px 16px;text-align:center;color:var(--text3);font-family:var(--mono);font-size:12px;line-height:1.8">📊 Chart unavailable.<br>Connect to the internet to load the graphing library.<br>(Numeric results above are unaffected.)</div>';
+  }
+}
+
+
+// ─── NUMBER SYSTEMS ───────────────────────────
+function setNS(v) { document.getElementById('ns-n').value = v; simpleSurd(); }
+
+function simpleSurd() {
+  const n = parseInt(document.getElementById('ns-n').value);
+  const out = document.getElementById('ns-result');
+  if (!n || n <= 0) { out.innerHTML = '<span class="err">Please enter a positive integer.</span>'; return; }
+  const sqrt = Math.sqrt(n);
+  if (Number.isInteger(sqrt)) {
+    out.innerHTML = '<span class="ok">✓ √' + n + ' = ' + sqrt + '</span>\n\n√' + n + ' is a perfect square → RATIONAL NUMBER\nDecimal: ' + sqrt.toFixed(6);
+    return;
+  }
+  // Simplify: find largest perfect square factor
+  let outside = 1, inside = n;
+  for (let i = Math.floor(sqrt); i >= 2; i--) {
+    if (n % (i * i) === 0) { outside = i; inside = n / (i * i); break; }
+  }
+  const decimal = Math.sqrt(n);
+  out.innerHTML = '<span class="ok">✓ Simplified:</span>\n\n√' + n + ' = ' + outside + '√' + inside + '\n\nType       : IRRATIONAL NUMBER\nDecimal    : ' + decimal.toFixed(10) + '…\nNon-repeating, non-terminating — cannot be written as p/q\n\n<span class="hi">Steps:\n1. Find factors of ' + n + '\n2. Largest perfect square factor = ' + (outside*outside) + '\n3. √' + n + ' = √(' + (outside*outside) + '×' + inside + ') = ' + outside + '√' + inside + '</span>';
+}
+
+// ─── POLYNOMIALS ──────────────────────────────
+function evalPoly() {
+  const a = parseFloat(document.getElementById('poly-a').value);
+  const b = parseFloat(document.getElementById('poly-b').value);
+  const c = parseFloat(document.getElementById('poly-c').value);
+  const d = parseFloat(document.getElementById('poly-d').value);
+  const x = parseFloat(document.getElementById('poly-x').value);
+  const out = document.getElementById('poly-result');
+  const result = a*x*x*x + b*x*x + c*x + d;
+  const isFactor = Math.abs(result) < 1e-10;
+  out.innerHTML = '<span class="ok">p(x) = ' + a + 'x³ + ' + b + 'x² + ' + c + 'x + ' + d + '</span>\n\n' +
+    'p(' + x + ') = ' + a + '(' + x + ')³ + ' + b + '(' + x + ')² + ' + c + '(' + x + ') + ' + d + '\n' +
+    '         = ' + (a*x*x*x).toFixed(4) + ' + ' + (b*x*x).toFixed(4) + ' + ' + (c*x).toFixed(4) + ' + ' + d + '\n' +
+    '         = ' + result.toFixed(6) + '\n\n' +
+    (isFactor ? '<span class="ok">✓ Remainder = 0 → (x − ' + x + ') IS a factor! (Factor Theorem)</span>' : '<span class="gold">Remainder = ' + result.toFixed(4) + ' → (x − ' + x + ') is NOT a factor</span>');
+}
+
+// ─── COORDINATE GEOMETRY ─────────────────────
+function calcDistMid() {
+  const x1 = parseFloat(document.getElementById('cg-x1').value), y1 = parseFloat(document.getElementById('cg-y1').value);
+  const x2 = parseFloat(document.getElementById('cg-x2').value), y2 = parseFloat(document.getElementById('cg-y2').value);
+  const dist = Math.sqrt((x2-x1)**2 + (y2-y1)**2);
+  const mx = (x1+x2)/2, my = (y1+y2)/2;
+  const out = document.getElementById('cg-result');
+  out.innerHTML = '<span class="ok">✓ Result:</span>\n\n' +
+    'Points: A(' + x1 + ', ' + y1 + ')  and  B(' + x2 + ', ' + y2 + ')\n\n' +
+    'Distance AB = √[(' + x2 + '−' + x1 + ')² + (' + y2 + '−' + y1 + ')²]\n' +
+    '           = √[' + (x2-x1)**2 + ' + ' + (y2-y1)**2 + ']\n' +
+    '           = √' + ((x2-x1)**2 + (y2-y1)**2) + '\n' +
+    '           = <span class="hi">' + dist.toFixed(6) + '</span>\n\n' +
+    'Midpoint M = ((' + x1 + '+' + x2 + ')/2, (' + y1 + '+' + y2 + ')/2)\n' +
+    '           = <span class="hi">(' + mx + ', ' + my + ')</span>';
+}
+
+// ─── LINEAR EQUATIONS ─────────────────────────
+let leChart = null;
+function plotLine() {
+  const a = parseFloat(document.getElementById('le-a').value);
+  const b = parseFloat(document.getElementById('le-b').value);
+  const c = parseFloat(document.getElementById('le-c').value);
+  const out = document.getElementById('le-result');
+  if (b === 0 && a === 0) { out.innerHTML = '<span class="err">Invalid: a and b cannot both be zero.</span>'; return; }
+  let xInt = '', yInt = '';
+  if (a !== 0) xInt = (-c/a).toFixed(4); else xInt = 'does not cross x-axis';
+  if (b !== 0) yInt = (-c/b).toFixed(4); else yInt = 'does not cross y-axis';
+  let slope = b !== 0 ? (-a/b).toFixed(4) : '∞ (vertical line)';
+  out.innerHTML = '<span class="ok">✓ ' + a + 'x + ' + b + 'y + ' + c + ' = 0</span>\n\nx-intercept: <span class="hi">' + xInt + '</span>   y-intercept: <span class="hi">' + yInt + '</span>   Slope: <span class="hi">' + slope + '</span>';
+  const pts = [], xs = [];
+  for (let x = -10; x <= 10; x += 0.5) {
+    if (b !== 0) { xs.push(x); pts.push({ x, y: (-a*x - c)/b }); }
+  }
+  destroyChart('le');
+  const ctx = document.getElementById('le-chart').getContext('2d');
+  safeChart('le', ctx, {
+    type: 'line',
+    data: { datasets: [{ label: a+'x + '+b+'y + '+c+' = 0', data: pts, borderColor: '#4361EE', borderWidth: 2, pointRadius: 0, tension: 0 }] },
+    options: { responsive: true, parsing: false, scales: { x: { type: 'linear', min: -10, max: 10, grid: { color: '#E2E8F8' } }, y: { min: -10, max: 10, grid: { color: '#E2E8F8' } } }, plugins: { legend: { display: true } } }
+  });
+}
+
+// ─── TRIANGLES ────────────────────────────────
+function solveTri() {
+  const a = parseFloat(document.getElementById('tri-a').value);
+  const b = parseFloat(document.getElementById('tri-b').value);
+  const c = parseFloat(document.getElementById('tri-c').value);
+  const out = document.getElementById('tri-result');
+  if (a+b<=c || b+c<=a || a+c<=b) { out.innerHTML = '<span class="err">✗ Invalid triangle — triangle inequality violated.\nSum of any two sides must exceed the third side.</span>'; return; }
+  const s = (a+b+c)/2;
+  const area = Math.sqrt(s*(s-a)*(s-b)*(s-c));
+  const pyth = Math.abs(a*a+b*b-c*c) < 0.01 || Math.abs(b*b+c*c-a*a) < 0.01 || Math.abs(a*a+c*c-b*b) < 0.01;
+  const isEquilateral = Math.abs(a-b) < 0.01 && Math.abs(b-c) < 0.01;
+  const isIsosceles = Math.abs(a-b)<0.01 || Math.abs(b-c)<0.01 || Math.abs(a-c)<0.01;
+  const A = Math.acos((b*b+c*c-a*a)/(2*b*c)) * 180/Math.PI;
+  const B = Math.acos((a*a+c*c-b*b)/(2*a*c)) * 180/Math.PI;
+  const C = 180 - A - B;
+  out.innerHTML = '<span class="ok">✓ Triangle solved</span>\n\nSides: a=' + a + ', b=' + b + ', c=' + c + '\n\nPerimeter      : ' + (a+b+c).toFixed(4) + '\nSemi-perimeter : ' + s.toFixed(4) + '\nArea (Heron)   : <span class="hi">' + area.toFixed(6) + '</span>\n\nAngles: A=' + A.toFixed(2) + '°, B=' + B.toFixed(2) + '°, C=' + C.toFixed(2) + '°\n\nType: ' + (isEquilateral ? '<span class="ok">Equilateral</span>' : isIsosceles ? '<span class="hi">Isosceles</span>' : 'Scalene') + (pyth ? '  <span class="ok">Right-angled ✓</span>' : '');
+}
+
+// ─── CIRCLES ──────────────────────────────────
+function solveCircle() {
+  const r = parseFloat(document.getElementById('circ-r').value);
+  const theta = parseFloat(document.getElementById('circ-theta').value);
+  const out = document.getElementById('circ-result');
+  const circumference = 2*Math.PI*r;
+  const area = Math.PI*r*r;
+  const arcLen = (theta/360)*circumference;
+  const sectorArea = (theta/360)*area;
+  const chordLen = 2*r*Math.sin(theta/2*Math.PI/180);
+  out.innerHTML = '<span class="ok">✓ Circle (radius = ' + r + ', θ = ' + theta + '°)</span>\n\nCircumference      : <span class="hi">' + circumference.toFixed(6) + '</span> = 2π×' + r + '\nTotal Area         : <span class="hi">' + area.toFixed(6) + '</span> = π×' + r + '²\n\nArc length (θ='+theta+'°): <span class="hi">' + arcLen.toFixed(6) + '</span>\nSector area        : <span class="hi">' + sectorArea.toFixed(6) + '</span>\nChord length       : <span class="hi">' + chordLen.toFixed(6) + '</span>\nAngle at center    : ' + theta + '°  →  Inscribed angle = ' + (theta/2).toFixed(2) + '°';
+}
+
+// ─── STATISTICS ───────────────────────────────
+function setStatData(v) { document.getElementById('stat-data').value = v; calcStats(); }
+
+function calcStats() {
+  const raw = document.getElementById('stat-data').value;
+  const data = raw.split(',').map(s => parseFloat(s.trim())).filter(n => !isNaN(n));
+  const out = document.getElementById('stat-result');
+  if (data.length === 0) { out.innerHTML = '<span class="err">Enter comma-separated numbers.</span>'; return; }
+  const n = data.length;
+  const sorted = [...data].sort((a,b)=>a-b);
+  const sum = data.reduce((a,b)=>a+b,0);
+  const mean = sum/n;
+  const median = n%2===0 ? (sorted[n/2-1]+sorted[n/2])/2 : sorted[Math.floor(n/2)];
+  const freq = {};
+  data.forEach(v => freq[v] = (freq[v]||0)+1);
+  const maxFreq = Math.max(...Object.values(freq));
+  const modes = Object.keys(freq).filter(k=>freq[k]===maxFreq).map(Number);
+  const range = sorted[n-1]-sorted[0];
+  const variance = data.reduce((a,v)=>a+(v-mean)**2,0)/n;
+  const sd = Math.sqrt(variance);
+  out.innerHTML = '<span class="ok">✓ Statistics for ' + n + ' observations</span>\n\nMean      : <span class="hi">' + mean.toFixed(4) + '</span>\nMedian    : <span class="hi">' + median + '</span>\nMode      : <span class="hi">' + (maxFreq===1?'No mode (all unique)':modes.join(', ')) + '</span>\n\nMin       : ' + sorted[0] + '\nMax       : ' + sorted[n-1] + '\nRange     : ' + range + '\nVariance  : ' + variance.toFixed(4) + '\nStd Dev   : ' + sd.toFixed(4) + '\nSum       : ' + sum;
+  destroyChart('stat');
+  const ctx = document.getElementById('stat-chart').getContext('2d');
+  const sortedUniq = [...new Set(sorted)];
+  safeChart('stat', ctx, {
+    type: 'bar',
+    data: { labels: sortedUniq.map(String), datasets: [{ label: 'Frequency', data: sortedUniq.map(v=>freq[v]||0), backgroundColor: '#4361EE33', borderColor: '#4361EE', borderWidth: 2 }] },
+    options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#E2E8F8' } }, x: { grid: { display: false } } } }
+  });
+}
+
+// ─── PROBABILITY ──────────────────────────────
+function setProb(total, fav) { document.getElementById('pr-total').value = total; document.getElementById('pr-fav').value = fav; calcProb(); }
+
+function calcProb() {
+  const total = parseInt(document.getElementById('pr-total').value);
+  const fav = parseInt(document.getElementById('pr-fav').value);
+  const out = document.getElementById('pr-result');
+  if (fav > total) { out.innerHTML = '<span class="err">Favourable outcomes cannot exceed total outcomes.</span>'; return; }
+  const p = fav/total;
+  const pComp = 1-p;
+  const pct = (p*100).toFixed(4);
+  out.innerHTML = '<span class="ok">✓ Probability</span>\n\nP(E)  = n(E)/n(S) = ' + fav + '/' + total + ' = <span class="hi">' + p.toFixed(6) + '</span>  ≈ ' + pct + '%\nP(not E) = 1 − P(E)  = ' + pComp.toFixed(6) + '\n\n' + (p===0?'<span class="err">Impossible event (P = 0)</span>':p===1?'<span class="ok">Certain event (P = 1)</span>':p<0.5?'<span class="gold">Unlikely event</span>':'<span class="ok">Likely event</span>');
+}
+
+// ─── HCF & LCM ────────────────────────────────
+function gcd(a, b) { return b===0?a:gcd(b,a%b); }
+function factorize(n) { const f={}; let d=2; while(d*d<=n){while(n%d===0){f[d]=(f[d]||0)+1;n=Math.floor(n/d);}d++;} if(n>1)f[n]=(f[n]||0)+1; return f; }
+
+function findHCFLCM() {
+  const a = parseInt(document.getElementById('rn-a').value);
+  const b = parseInt(document.getElementById('rn-b').value);
+  const out = document.getElementById('rn-result');
+  const g = gcd(a,b);
+  const l = a*b/g;
+  const fa = factorize(a), fb = factorize(b);
+  const faStr = Object.entries(fa).map(([p,e])=>e>1?p+'^'+e:p).join(' × ');
+  const fbStr = Object.entries(fb).map(([p,e])=>e>1?p+'^'+e:p).join(' × ');
+  // Euclid steps
+  let steps = '', aa=a, bb=b;
+  while(bb!==0){const q=Math.floor(aa/bb),r=aa%bb;steps+=aa+' = '+bb+'×'+q+' + '+r+'\n';aa=bb;bb=r;}
+  out.innerHTML = '<span class="ok">✓ HCF and LCM</span>\n\n' + a + ' = ' + faStr + '\n' + b + ' = ' + fbStr + '\n\nHCF(' + a + ', ' + b + ') = <span class="hi">' + g + '</span>\nLCM(' + a + ', ' + b + ') = <span class="hi">' + l + '</span>\n\nVerification: HCF × LCM = ' + g + ' × ' + l + ' = ' + (g*l) + ' = ' + a + ' × ' + b + ' ✓\n\n<span class="gold">Euclid\'s Algorithm steps:\n' + steps.trim() + '</span>';
+}
+
+// ─── QUADRATIC ────────────────────────────────
+function setQE(a,b,c) { document.getElementById('qe-a').value=a; document.getElementById('qe-b').value=b; document.getElementById('qe-c').value=c; solveQuad(); }
+
+function solveQuad() {
+  const a=parseFloat(document.getElementById('qe-a').value),b=parseFloat(document.getElementById('qe-b').value),c=parseFloat(document.getElementById('qe-c').value);
+  const D=b*b-4*a*c;
+  const out=document.getElementById('qe-result');
+  let rStr='';
+  if(D>0){const r1=(-b+Math.sqrt(D))/(2*a),r2=(-b-Math.sqrt(D))/(2*a);rStr='x₁ = <span class="hi">'+r1.toFixed(6)+'</span>\nx₂ = <span class="hi">'+r2.toFixed(6)+'</span>\n\nNature: Two distinct real roots\nVerification: x₁+x₂ = '+(r1+r2).toFixed(4)+' (should be '+(-b/a).toFixed(4)+')\n              x₁×x₂ = '+(r1*r2).toFixed(4)+' (should be '+(c/a).toFixed(4)+')';}
+  else if(D===0){const r=-b/(2*a);rStr='x = <span class="hi">'+r.toFixed(6)+'</span> (equal roots)\nNature: Two equal (repeated) real roots';}
+  else{const re=-b/(2*a),im=Math.sqrt(-D)/(2*a);rStr='x = '+re.toFixed(4)+' ± '+im.toFixed(4)+'i\nNature: <span class="err">No real roots (D < 0) — complex conjugate roots</span>';}
+  out.innerHTML='<span class="ok">Quadratic: '+a+'x² + '+b+'x + '+c+' = 0</span>\n\nDiscriminant D = b²−4ac = '+b+'²−4('+a+')('+c+') = <span class="hi">'+D+'</span>\n\n'+rStr;
+  const pts=[];
+  for(let x=-10;x<=10;x+=0.1)pts.push({x,y:a*x*x+b*x+c});
+  destroyChart('qe');
+  const ctx=document.getElementById('qe-chart').getContext('2d');
+  safeChart('qe', ctx, {type:'line',data:{datasets:[{label:a+'x²+'+b+'x+'+c,data:pts,borderColor:'#7209B7',borderWidth:2,pointRadius:0,tension:0,fill:false}]},options:{responsive:true,parsing:false,scales:{x:{type:'linear',min:-8,max:8,grid:{color:'#E2E8F8'}},y:{min:-20,max:30,grid:{color:'#E2E8F8'}}},plugins:{legend:{display:true}}}});
+}
+
+// ─── AP ───────────────────────────────────────
+function calcAP() {
+  const a=parseFloat(document.getElementById('ap-a').value),d=parseFloat(document.getElementById('ap-d').value),n=parseInt(document.getElementById('ap-n').value);
+  const out=document.getElementById('ap-result');
+  const last=a+(n-1)*d;
+  const sum=n/2*(2*a+(n-1)*d);
+  const seq=[];for(let i=1;i<=Math.min(n,8);i++)seq.push(a+(i-1)*d);
+  out.innerHTML='<span class="ok">✓ Arithmetic Progression</span>\n\nFirst term a = '+a+'  Common difference d = '+d+'  Terms n = '+n+'\n\nSequence: '+seq.join(', ')+(n>8?', …  ('+n+' terms)':'')+'\n\nLast term aₙ = a+(n−1)d = '+a+'+('+n+'−1)×'+d+' = <span class="hi">'+last.toFixed(4)+'</span>\nSum Sₙ = n/2×(2a+(n−1)d) = '+n+'/2×(2×'+a+'+('+n+'−1)×'+d+')\n     = <span class="hi">'+sum.toFixed(4)+'</span>';
+}
+
+// ─── TRIGONOMETRY ─────────────────────────────
+function setTrigAngle(v){document.getElementById('trig-angle').value=v;calcTrig();}
+function calcTrig(){
+  const deg=parseFloat(document.getElementById('trig-angle').value);
+  const rad=deg*Math.PI/180;
+  const s=Math.sin(rad),co=Math.cos(rad),t=Math.tan(rad);
+  const out=document.getElementById('trig-result');
+  const fmt=v=>Math.abs(v)>1e10?'undefined':v.toFixed(6);
+  out.innerHTML='<span class="ok">✓ Trig ratios for θ = '+deg+'°  ('+rad.toFixed(4)+' rad)</span>\n\nsin '+deg+'° = <span class="hi">'+s.toFixed(6)+'</span>\ncos '+deg+'° = <span class="hi">'+co.toFixed(6)+'</span>\ntan '+deg+'° = <span class="hi">'+fmt(t)+'</span>\n\ncosec '+deg+'° = '+fmt(1/s)+'\nsec   '+deg+'° = '+fmt(1/co)+'\ncot   '+deg+'° = '+fmt(1/t)+'\n\n<span class="gold">Verify: sin²+cos² = '+(s*s+co*co).toFixed(8)+' ≈ 1 ✓</span>';
+}
+
+// ─── SECTION FORMULA ──────────────────────────
+function sectionFormula(){
+  const x1=parseFloat(document.getElementById('sf-x1').value),y1=parseFloat(document.getElementById('sf-y1').value);
+  const x2=parseFloat(document.getElementById('sf-x2').value),y2=parseFloat(document.getElementById('sf-y2').value);
+  const m=parseFloat(document.getElementById('sf-m').value),n=parseFloat(document.getElementById('sf-n').value);
+  const px=(m*x2+n*x1)/(m+n),py=(m*y2+n*y1)/(m+n);
+  document.getElementById('sf-result').innerHTML='<span class="ok">✓ Section Formula</span>\n\nPoint P divides A('+x1+','+y1+') → B('+x2+','+y2+') in ratio '+m+':'+n+'\n\nP = (('+m+'×'+x2+'+'+n+'×'+x1+')/('+m+'+'+n+'), ('+m+'×'+y2+'+'+n+'×'+y1+')/('+m+'+'+n+'))\nP = (('+((m*x2+n*x1)).toFixed(2)+')/'+( m+n)+', '+(( m*y2+n*y1)).toFixed(2)+'/'+( m+n)+')\nP = <span class="hi">('+px.toFixed(4)+', '+py.toFixed(4)+')</span>';
+}
+
+// ─── VOLUMES ──────────────────────────────────
+function calcVol(){
+  const shape=document.getElementById('vol-shape').value,r=parseFloat(document.getElementById('vol-r').value),h=parseFloat(document.getElementById('vol-h').value);
+  const PI=Math.PI;let out='';
+  if(shape==='sphere'){out='<span class="ok">✓ Sphere (r='+r+')</span>\n\nSurface Area = 4πr² = 4×π×'+r+'² = <span class="hi">'+( 4*PI*r*r).toFixed(4)+'</span>\nVolume = (4/3)πr³ = (4/3)×π×'+r+'³ = <span class="hi">'+(4/3*PI*r*r*r).toFixed(4)+'</span>';}
+  else if(shape==='cylinder'){const slant=r;out='<span class="ok">✓ Cylinder (r='+r+', h='+h+')</span>\n\nCurved SA = 2πrh = <span class="hi">'+(2*PI*r*h).toFixed(4)+'</span>\nTotal SA   = 2πr(r+h) = <span class="hi">'+(2*PI*r*(r+h)).toFixed(4)+'</span>\nVolume     = πr²h = <span class="hi">'+(PI*r*r*h).toFixed(4)+'</span>';}
+  else if(shape==='cone'){const l=Math.sqrt(r*r+h*h);out='<span class="ok">✓ Cone (r='+r+', h='+h+')</span>\n\nSlant height l = √(r²+h²) = <span class="hi">'+l.toFixed(4)+'</span>\nCurved SA = πrl = <span class="hi">'+(PI*r*l).toFixed(4)+'</span>\nTotal SA   = πr(r+l) = <span class="hi">'+(PI*r*(r+l)).toFixed(4)+'</span>\nVolume     = (1/3)πr²h = <span class="hi">'+(PI*r*r*h/3).toFixed(4)+'</span>';}
+  else{const a=r;out='<span class="ok">✓ Cube (side a='+a+')</span>\n\nSurface Area = 6a² = <span class="hi">'+(6*a*a).toFixed(4)+'</span>\nVolume       = a³  = <span class="hi">'+(a*a*a).toFixed(4)+'</span>\nFace diagonal = a√2 = <span class="hi">'+(a*Math.sqrt(2)).toFixed(4)+'</span>\nSpace diagonal = a√3 = <span class="hi">'+(a*Math.sqrt(3)).toFixed(4)+'</span>';}
+  document.getElementById('vol-result').innerHTML=out;
+}
+
+// ─── SETS ─────────────────────────────────────
+function calcSets(){
+  const A=new Set(document.getElementById('set-a').value.split(' ').map(Number).filter(n=>!isNaN(n)));
+  const B=new Set(document.getElementById('set-b').value.split(' ').map(Number).filter(n=>!isNaN(n)));
+  const union=new Set([...A,...B]);
+  const inter=new Set([...A].filter(x=>B.has(x)));
+  const diffAB=new Set([...A].filter(x=>!B.has(x)));
+  const diffBA=new Set([...B].filter(x=>!A.has(x)));
+  const symDiff=new Set([...diffAB,...diffBA]);
+  const arr=v=>[...v].sort((a,b)=>a-b).join(', ')||'∅';
+  document.getElementById('set-result').innerHTML='<span class="ok">✓ Set Operations</span>\n\nA = {'+arr(A)+'}\nB = {'+arr(B)+'}\n\nA ∪ B  = {<span class="hi">'+arr(union)+'</span>}  (Union, n='+(union.size)+')\nA ∩ B  = {<span class="hi">'+arr(inter)+'</span>}  (Intersection, n='+(inter.size)+')\nA − B  = {<span class="hi">'+arr(diffAB)+'</span>}  (Difference A\\B)\nB − A  = {<span class="hi">'+arr(diffBA)+'</span>}  (Difference B\\A)\nA △ B  = {<span class="hi">'+arr(symDiff)+'</span>}  (Symmetric Difference)\n\nA ⊆ B? '+(([...A].every(x=>B.has(x)))?'<span class="ok">Yes</span>':'No')+'   B ⊆ A? '+(([...B].every(x=>A.has(x)))?'<span class="ok">Yes</span>':'No')+'\nn(A∪B) = n(A)+n(B)−n(A∩B) = '+A.size+'+'+B.size+'−'+inter.size+' = '+union.size+' ✓';
+}
+
+// ─── FUNCTION PLOTTER ─────────────────────────
+function setFn(v){document.getElementById('fn-expr').value=v;plotFunction();}
+function plotFunction(){
+  const expr=document.getElementById('fn-expr').value;
+  const lo=parseFloat(document.getElementById('fn-lo').value),hi=parseFloat(document.getElementById('fn-hi').value);
+  const pts=[];
+  try{
+    for(let x=lo;x<=hi;x+=(hi-lo)/200){
+      const y=new Function('x','return '+expr)(x);
+      if(isFinite(y)&&Math.abs(y)<1e6)pts.push({x,y});else pts.push({x,y:null});
+    }
+  }catch(e){}
+  destroyChart('fn');
+  const ctx=document.getElementById('fn-chart').getContext('2d');
+  safeChart('fn', ctx, {type:'line',data:{datasets:[{label:'f(x) = '+expr,data:pts,borderColor:'#F72585',borderWidth:2,pointRadius:0,tension:0,spanGaps:false}]},options:{responsive:true,parsing:false,scales:{x:{type:'linear',grid:{color:'#E2E8F8'}},y:{grid:{color:'#E2E8F8'}}},plugins:{legend:{display:true}}}});
+}
+
+// ─── TRIG PLOTTER ─────────────────────────────
+function plotTrig(){
+  const fn=document.getElementById('trig-fn').value;
+  const A=parseFloat(document.getElementById('trig-amp').value);
+  const B=parseFloat(document.getElementById('trig-period').value);
+  const pts=[];
+  for(let x=-4*Math.PI;x<=4*Math.PI;x+=0.05){
+    let y; if(fn==='sin')y=A*Math.sin(B*x); else if(fn==='cos')y=A*Math.cos(B*x); else{y=A*Math.tan(B*x);if(Math.abs(y)>20)y=null;}
+    pts.push({x,y:isFinite(y)?y:null});
+  }
+  destroyChart('trig');
+  const ctx=document.getElementById('trig-chart').getContext('2d');
+  safeChart('trig', ctx, {type:'line',data:{datasets:[{label:A+'·'+fn+'('+B+'x)',data:pts,borderColor:'#F72585',borderWidth:2,pointRadius:0,tension:0,spanGaps:false}]},options:{responsive:true,parsing:false,scales:{x:{type:'linear',min:-4*Math.PI,max:4*Math.PI,grid:{color:'#E2E8F8'}},y:{min:-Math.abs(A)*1.5,max:Math.abs(A)*1.5,grid:{color:'#E2E8F8'}}},plugins:{legend:{display:true}}}});
+}
+
+// ─── COMPLEX NUMBERS ──────────────────────────
+function calcComplex(){
+  const a1=parseFloat(document.getElementById('cx-a1').value),b1=parseFloat(document.getElementById('cx-b1').value);
+  const a2=parseFloat(document.getElementById('cx-a2').value),b2=parseFloat(document.getElementById('cx-b2').value);
+  const fmtC=(a,b)=>{if(b===0)return String(a);if(a===0)return (b===1?'':b)+' i';return a+(b>=0?' + '+b:' − '+Math.abs(b))+' i';};
+  const sum=fmtC(a1+a2,b1+b2);
+  const diff=fmtC(a1-a2,b1-b2);
+  const prodR=a1*a2-b1*b2,prodI=a1*b2+b1*a2;
+  const prod=fmtC(prodR,prodI);
+  const denom=a2*a2+b2*b2;
+  const divR=(a1*a2+b1*b2)/denom,divI=(b1*a2-a1*b2)/denom;
+  const div=fmtC(divR,divI);
+  const mod1=Math.sqrt(a1*a1+b1*b1),mod2=Math.sqrt(a2*a2+b2*b2);
+  const arg1=Math.atan2(b1,a1)*180/Math.PI,arg2=Math.atan2(b2,a2)*180/Math.PI;
+  document.getElementById('cx-result').innerHTML='<span class="ok">✓ Complex Number Operations</span>\n\nz₁ = '+a1+(b1>=0?' + ':' − ')+Math.abs(b1)+'i    z₂ = '+a2+(b2>=0?' + ':' − ')+Math.abs(b2)+'i\n\nAddition     : z₁+z₂ = <span class="hi">'+sum+'</span>\nSubtraction  : z₁−z₂ = <span class="hi">'+diff+'</span>\nMultiplication: z₁×z₂ = <span class="hi">'+prod+'</span>\nDivision     : z₁/z₂ = <span class="hi">'+div+'</span>\n\n|z₁| = √('+a1+'²+'+b1+'²) = <span class="hi">'+mod1.toFixed(6)+'</span>   arg(z₁) = '+arg1.toFixed(4)+'°\n|z₂| = √('+a2+'²+'+b2+'²) = <span class="hi">'+mod2.toFixed(6)+'</span>   arg(z₂) = '+arg2.toFixed(4)+'°\n\nConj(z₁) = '+a1+(b1>=0?' − '+b1:' + '+Math.abs(b1))+'i   |z₁|² = '+(a1*a1+b1*b1).toFixed(4);
+}
+
+// ─── PERMUTATIONS & COMBINATIONS ──────────────
+function setPC(n,r){document.getElementById('pc-n').value=n;document.getElementById('pc-r').value=r;calcPC();}
+function factorial(n){if(n<=1)return 1;let r=1;for(let i=2;i<=n;i++)r*=i;return r;}
+function calcPC(){
+  const n=parseInt(document.getElementById('pc-n').value),r=parseInt(document.getElementById('pc-r').value);
+  const out=document.getElementById('pc-result');
+  if(r>n){out.innerHTML='<span class="err">r cannot exceed n.</span>';return;}
+  const nPr=factorial(n)/factorial(n-r);
+  const nCr=factorial(n)/(factorial(r)*factorial(n-r));
+  out.innerHTML='<span class="ok">✓ P & C for n='+n+', r='+r+'</span>\n\nⁿPᵣ (Permutations) = n!/(n−r)!\n     = '+n+'!/'+( n-r)+'!\n     = <span class="hi">'+nPr.toLocaleString()+'</span>\n\nⁿCᵣ (Combinations) = n!/[r!(n−r)!]\n     = '+n+'!/['+r+'!×'+(n-r)+'!]\n     = <span class="hi">'+nCr.toLocaleString()+'</span>\n\nRelationship: ⁿPᵣ = r! × ⁿCᵣ  →  '+r+'! × '+nCr+' = '+nPr+' ✓';
+}
+
+// ─── BINOMIAL THEOREM ─────────────────────────
+function expandBinom(){
+  const a=parseFloat(document.getElementById('bn-a').value),b=parseFloat(document.getElementById('bn-b').value),n=parseInt(document.getElementById('bn-n').value);
+  const out=document.getElementById('bn-result');
+  let terms=[],coeffs=[];
+  for(let k=0;k<=n;k++){
+    const c=factorial(n)/(factorial(k)*factorial(n-k));
+    const termA=Math.pow(a,n-k),termB=Math.pow(b,k);
+    const coeff=c*termA;
+    coeffs.push(c);
+    let t='';
+    if(Math.abs(coeff)!==1||k===n)t+=coeff>0?(terms.length?' + '+coeff:''+coeff):(terms.length?' − '+Math.abs(coeff):'−'+Math.abs(coeff));
+    else t+=coeff>0?(terms.length?' + ':' '):(terms.length?' − ':'−');
+    if(k<n)t+='x'+(n-k>1?'^'+(n-k):'');
+    terms.push(t);
+  }
+  const expansion=terms.join('');
+  const middleStr = (n%2===0) ? ('T_{'+(n/2+1)+'} (n is even — one middle term)') : ('T_{'+((n+1)/2)+'} and T_{'+((n+3)/2)+'} (n is odd — two middle terms)');
+  out.innerHTML='<span class="ok">✓ Binomial Expansion</span>\n\n('+a+' + '+b+'x)^'+n+' = '+expansion+'\n\nPascal row: '+coeffs.join(' · ')+'\n\nGeneral term T_{r+1} = nCr · ('+a+')^('+n+'-r) · ('+b+')^r · x^r\n\nMiddle term: '+middleStr;
+}
+
+// ─── GP ───────────────────────────────────────
+function calcGP(){
+  const a=parseFloat(document.getElementById('gp-a').value),r=parseFloat(document.getElementById('gp-r').value),n=parseInt(document.getElementById('gp-n').value);
+  const out=document.getElementById('gp-result');
+  const seq=[];for(let i=0;i<Math.min(n,8);i++)seq.push((a*Math.pow(r,i)).toFixed(3));
+  const last=a*Math.pow(r,n-1);
+  const sum=r===1?a*n:a*(Math.pow(r,n)-1)/(r-1);
+  const infSum=Math.abs(r)<1?' = <span class="hi">'+( a/(1-r)).toFixed(6)+'</span>':'Only exists when |r| < 1';
+  out.innerHTML='<span class="ok">✓ Geometric Progression</span>\n\nFirst term a='+a+'  Common ratio r='+r+'  Terms n='+n+'\n\nSequence: '+seq.join(', ')+(n>8?', …':'')+'\n\nnth term aₙ = a·r^(n−1) = '+a+'×'+r+'^'+(n-1)+' = <span class="hi">'+last.toFixed(6)+'</span>\nSum Sₙ = a(rⁿ−1)/(r−1) = <span class="hi">'+sum.toFixed(6)+'</span>\n\nInfinite sum S∞ '+infSum;
+}
+
+// ─── CONIC SECTIONS ───────────────────────────
+function updateConicUI(){
+  const t=document.getElementById('con-type').value;
+  document.getElementById('con-la').textContent=t==='circle'?'r (radius)':'a';
+  document.getElementById('con-lb').textContent=t==='parabola'?'Not used':'b';
+}
+
+function plotConic(){
+  const type=document.getElementById('con-type').value;
+  const a=parseFloat(document.getElementById('con-a').value);
+  const b=parseFloat(document.getElementById('con-b').value);
+  destroyChart('con');
+  const ctx=document.getElementById('con-chart').getContext('2d');
+  let datasets=[],info='';
+  if(type==='circle'){
+    const pts1=[],pts2=[];
+    for(let x=-a;x<=a;x+=a/100){const y=Math.sqrt(a*a-x*x);pts1.push({x,y});pts2.push({x,y:-y});}
+    datasets=[{label:'x²+y²='+a*a,data:pts1,borderColor:'#4361EE',borderWidth:2,pointRadius:0,tension:0,fill:false},{data:pts2,borderColor:'#4361EE',borderWidth:2,pointRadius:0,tension:0,showLine:true,fill:false}];
+    info='Centre: (0,0)  Radius: '+a+'  Circumference: '+(2*Math.PI*a).toFixed(4)+'  Area: '+(Math.PI*a*a).toFixed(4)+'  Eccentricity: e = 0';
+  }else if(type==='parabola'){
+    const pts=[];for(let x=-8;x<=8;x+=0.1)pts.push({x,y:x*x/(4*a)});
+    datasets=[{label:'x²='+4*a+'y',data:pts,borderColor:'#7209B7',borderWidth:2,pointRadius:0,tension:0}];
+    info='Opens: upward  Focus: (0, '+a+')  Directrix: y = −'+a+'  Eccentricity: e = 1';
+  }else if(type==='ellipse'){
+    const pts1=[],pts2=[];
+    for(let x=-a;x<=a;x+=a/100){const y=b*Math.sqrt(1-(x/a)**2);pts1.push({x,y});pts2.push({x,y:-y});}
+    const c=Math.sqrt(a*a-b*b);
+    datasets=[{label:'x²/'+a*a+'+y²/'+b*b+'=1',data:pts1,borderColor:'#F72585',borderWidth:2,pointRadius:0,tension:0,fill:false},{data:pts2,borderColor:'#F72585',borderWidth:2,pointRadius:0,tension:0,showLine:true,fill:false}];
+    info='Foci: (±'+c.toFixed(4)+', 0)  Semi-axes a='+a+', b='+b+'  Eccentricity: e='+( c/a).toFixed(4)+'  Area: '+( Math.PI*a*b).toFixed(4);
+  }else{
+    const pts1=[],pts2=[];
+    for(let x=a;x<=10;x+=0.05){const y=b*Math.sqrt((x/a)**2-1);pts1.push({x,y});pts2.push({x,y:-y});}
+    const pts3=[],pts4=[];
+    for(let x=-10;x<=-a;x+=0.05){const y=b*Math.sqrt((x/a)**2-1);pts3.push({x,y});pts4.push({x,y:-y});}
+    const c=Math.sqrt(a*a+b*b);
+    datasets=[{data:pts1,borderColor:'#4CC9F0',borderWidth:2,pointRadius:0,showLine:true,fill:false,label:'x²/'+a*a+'−y²/'+b*b+'=1'},{data:pts2,borderColor:'#4CC9F0',borderWidth:2,pointRadius:0,showLine:true,fill:false},{data:pts3,borderColor:'#4CC9F0',borderWidth:2,pointRadius:0,showLine:true,fill:false},{data:pts4,borderColor:'#4CC9F0',borderWidth:2,pointRadius:0,showLine:true,fill:false}];
+    info='Foci: (±'+c.toFixed(4)+', 0)  Asymptotes: y=±'+(b/a).toFixed(4)+'x  Eccentricity: e='+( c/a).toFixed(4);
+  }
+  document.getElementById('con-result').innerHTML='<span class="ok">✓ '+type.charAt(0).toUpperCase()+type.slice(1)+'</span>  '+info;
+  safeChart('con', ctx, {type:'line',data:{datasets},options:{responsive:true,parsing:false,aspectRatio:1.5,scales:{x:{type:'linear',min:-(a+2),max:a+2,grid:{color:'#E2E8F8'}},y:{min:-(b||a)+(-2),max:(b||a)+2,grid:{color:'#E2E8F8'}}},plugins:{legend:{display:false}}}});
+}
+
+// ─── CALCULUS ─────────────────────────────────
+function setCalc(fn,x){document.getElementById('calc-fn').value=fn;document.getElementById('calc-x').value=x;calcDerivative();}
+
+function calcDerivative(){
+  const expr=document.getElementById('calc-fn').value;
+  const xVal=parseFloat(document.getElementById('calc-x').value);
+  const out=document.getElementById('calc-result');
+  try{
+    const f=new Function('x','return '+expr);
+    const h=1e-7;
+    const fPrime=(f(xVal+h)-f(xVal-h))/(2*h);
+    const fVal=f(xVal);
+    out.innerHTML='<span class="ok">✓ Derivative using central difference formula</span>\n\nf(x)  = '+expr+'\nx     = '+xVal+'\nf(x)  = <span class="hi">'+fVal.toFixed(8)+'</span>\n\nf\'(x) = lim[f(x+h)−f(x−h)] / 2h  (h→0)\nf\'('+xVal+') ≈ <span class="hi">'+fPrime.toFixed(8)+'</span>\n\n<span class="gold">Tangent line at x='+xVal+': y = '+fPrime.toFixed(4)+'(x − '+xVal+') + '+fVal.toFixed(4)+'</span>';
+    const pts=[],tanPts=[];
+    for(let x=xVal-3;x<=xVal+3;x+=0.05){try{const y=f(x);if(isFinite(y)&&Math.abs(y)<1000)pts.push({x,y:y});else pts.push({x,y:null});}catch(e){pts.push({x,y:null});}}
+    for(let x=xVal-2;x<=xVal+2;x+=0.1)tanPts.push({x,y:fPrime*(x-xVal)+fVal});
+    destroyChart('calc');
+    const ctx=document.getElementById('calc-chart').getContext('2d');
+    safeChart('calc', ctx, {type:'line',data:{datasets:[{label:'f(x)',data:pts,borderColor:'#4361EE',borderWidth:2,pointRadius:0,tension:0,spanGaps:false},{label:"f'("+xVal+") tangent",data:tanPts,borderColor:'#F72585',borderWidth:1.5,pointRadius:0,tension:0,borderDash:[5,3]}]},options:{responsive:true,parsing:false,scales:{x:{type:'linear',grid:{color:'#E2E8F8'}},y:{grid:{color:'#E2E8F8'}}},plugins:{legend:{display:true}}}});
+  }catch(e){out.innerHTML='<span class="err">Error: '+e.message+'</span>';}
+}
+
+// ─── CONDITIONAL PROBABILITY ──────────────────
+function calcCondProb(){
+  const pA=parseFloat(document.getElementById('cp-pa').value);
+  const pB=parseFloat(document.getElementById('cp-pb').value);
+  const pAB=parseFloat(document.getElementById('cp-pab').value);
+  const out=document.getElementById('cp-result');
+  if(pAB>pA||pAB>pB){out.innerHTML='<span class="err">P(A∩B) cannot exceed P(A) or P(B).</span>';return;}
+  const pAgivenB=pAB/pB,pBgivenA=pAB/pA;
+  const pAunionB=pA+pB-pAB;
+  const isIndep=Math.abs(pAB-pA*pB)<0.001;
+  out.innerHTML='<span class="ok">✓ Probability Analysis</span>\n\nP(A) = '+pA+'   P(B) = '+pB+'   P(A∩B) = '+pAB+'\n\nP(A|B) = P(A∩B)/P(B) = '+pAB+'/'+pB+' = <span class="hi">'+pAgivenB.toFixed(6)+'</span>\nP(B|A) = P(A∩B)/P(A) = '+pAB+'/'+pA+' = <span class="hi">'+pBgivenA.toFixed(6)+'</span>\n\nP(A∪B) = P(A)+P(B)−P(A∩B) = '+pA+'+'+pB+'−'+pAB+' = <span class="hi">'+pAunionB.toFixed(6)+'</span>\n\nAre A and B independent? P(A)×P(B) = '+(pA*pB).toFixed(6)+'\n'+(isIndep?'<span class="ok">YES — P(A∩B) = P(A)×P(B) ✓ Independent events</span>':'<span class="gold">NO — P(A∩B) ≠ P(A)×P(B) → Dependent events</span>');
+}
+</script>
+</body>
+</html>
